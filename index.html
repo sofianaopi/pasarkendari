@@ -1,118 +1,660 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PasarKendari (Demo)</title><meta name="theme-color" content="#ff5a1f"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><style>:root{--o:#ff5a1f;--o2:#ff8a00;--y:#ffd23f;--ink:#241a15;--mut:#7d6f66;--bg:#fff8f2}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding-bottom:84px}
-a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:12px max(16px,calc(50% - 420px));background:#fff;box-shadow:0 1px 8px #0000000d}
-.logo{font-size:1.2rem;font-weight:700}.logo b{color:var(--o)}
-.cartbtn{position:relative;font-size:1.4rem}.cartbtn span{position:absolute;top:-4px;right:-9px;background:var(--o);color:#fff;border-radius:99px;font-size:.7rem;font-weight:700;padding:0 6px}
-main{max-width:872px;margin:auto;padding:16px}
-h2{margin:8px 0}h3{margin:18px 0 10px}
-.hero{background:linear-gradient(135deg,var(--o),var(--o2));color:#fff;border-radius:22px;padding:22px 18px}
-.hero h1{font-size:1.6rem;line-height:1.2}.hero form{display:grid;gap:8px;margin-top:14px}
-input,select,textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #eaded5;border-radius:12px;background:#fff;color:var(--ink)}
-textarea{min-height:76px}.hero input,.hero select{border:0}
-.cats,.scroll{display:flex;gap:10px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
-.scroll{padding-top:0}
-.cats a{flex:0 0 78px;text-align:center;font-size:.72rem;font-weight:600}
-.cats i{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 6px;border-radius:18px;background:#fff;font-style:normal;font-size:1.7rem;box-shadow:0 3px 10px #7a3b0d14}
-.cats a.on i{background:var(--y)}.cats a.on{color:var(--o)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
-.card{display:block;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 14px #7a3b0d12}
-.pic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.ph{display:grid;place-items:center;font-size:3.2rem;background:linear-gradient(135deg,#ffe9c2,#ffd2bd)}
-.cover{aspect-ratio:16/7;border-radius:18px}
-.body{padding:10px 12px;display:flex;flex-direction:column;gap:4px}
-.prod.off{opacity:.55}
-.shop{flex:0 0 160px;padding-bottom:10px}.shop strong,.shop span{display:block;padding:4px 10px 0;font-size:.9rem}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.muted{color:var(--mut);font-size:.84rem}.price{color:var(--o);display:block}
-.add{width:36px;height:36px;border:0;border-radius:12px;background:var(--o);color:#fff;font-size:1.4rem;cursor:pointer}
-.btn{display:inline-block;text-align:center;border:2px solid var(--o);background:var(--o);color:#fff;font:inherit;font-weight:700;border-radius:14px;padding:10px 18px;cursor:pointer}
-.btn.alt{background:#fff;color:var(--o)}.btn.full{display:block;width:100%;margin-top:10px}
-.form{padding:16px;margin:12px 0}.form label{display:block;font-size:.85rem;font-weight:600;margin-bottom:10px}
-.form label input,.form label select,.form label textarea{margin-top:4px;font-weight:400}
-.form label.radio{display:flex;gap:10px;align-items:center;border:1.5px solid #eaded5;border-radius:12px;padding:12px}
-.form label.radio input{width:auto;margin:0;accent-color:var(--o)}
-.sum{display:grid;grid-template-columns:1fr auto;gap:4px;margin-top:8px}
-.line{display:flex;justify-content:space-between;align-items:center;padding:14px;margin:10px 0}.line strong,.line span.muted{display:block}
-.qty{display:flex;gap:10px;align-items:center}.qty button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--o);background:#fff;color:var(--o);font-size:1.2rem}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.acts .btn{padding:7px 12px;font-size:.85rem}
-.tag{background:#fff1c7;border-radius:99px;padding:2px 10px;font-size:.75rem;font-weight:700}
-.tabs{display:flex;gap:8px;margin:10px 0}.tabs a{flex:1;text-align:center;padding:9px;border-radius:12px;background:#fff;font-weight:600;font-size:.9rem}.tabs a.on{background:var(--ink);color:#fff}
-.steps{list-style:none;margin:14px 0}.steps li{padding:6px 0;color:var(--mut)}.steps li:before{content:"○ "}.steps li.done{color:var(--ink);font-weight:700}.steps li.done:before{content:"● ";color:var(--o)}
-.flash{background:#fff1c7;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:.9rem}
-.empty{text-align:center;padding:40px 10px;font-size:2.4rem}.empty p{font-size:1rem;color:var(--mut);margin:8px 0 14px}
-.qris{display:block;max-width:260px;width:100%;margin:10px auto}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;box-shadow:0 -2px 12px #0000000f;padding:8px 0 max(8px,env(safe-area-inset-bottom))}
-nav a{flex:1;text-align:center;font-size:.72rem;color:var(--mut);font-weight:600}nav i{display:block;font-style:normal;font-size:1.3rem}nav a.on{color:var(--o)}
-.petabox{margin-bottom:12px;font-size:.85rem}.petabox .btn{margin:6px 0}.peta{height:240px;border-radius:12px;background:#eee;position:relative;z-index:0;isolation:isolate;margin-bottom:6px}
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PasarKendari (Demo)</title><meta name="theme-color" content="#ff5a1f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<style>:root{--o:#ff5a1f;--o2:#ff8a00;--o-soft:#fff1ea;--y:#ffc53d;--g:#12a150;--g-soft:#e7f7ee;--ink:#1f1712;--mut:#7a6f68;--line:#f0e8e2;--bg:#f6f2ee;--r:16px;--sh:0 2px 10px #5a2a0b12}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:#ece6e1}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;font-size:15px;max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:76px;position:relative}
+body.adabar{padding-bottom:148px}body.kunci{overflow:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+img{display:block}
+h2{font-size:1.15rem;margin:6px 0 10px}h3{font-size:1rem;margin:0 0 10px}
+.muted{color:var(--mut);font-size:.84rem}
+input,select,textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--o)}
+textarea{min-height:72px;resize:vertical}
+main{padding:12px 14px}
 
-.demo{background:#241a15;color:#fff;text-align:center;font-size:.78rem;padding:6px 10px}</style></head><body>
-<div class="demo">VERSI DEMO · toko contoh, pesanan tidak benar-benar dikirim</div>
-<header><a class="logo" href="#">🛵 Pasar<b>Kendari</b></a><a class="cartbtn" href="#keranjang">🛒<span id="n" hidden></span></a></header>
-<main id="m"></main><nav id="nav"></nav>
-<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+/* tombol */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center;border:0;background:var(--o);color:#fff;font-weight:700;border-radius:12px;padding:12px 18px;box-shadow:0 4px 12px #ff5a1f33}
+.btn.alt{background:#fff;color:var(--o);box-shadow:inset 0 0 0 1.5px var(--o)}
+.btn.abu{background:#f3eee9;color:var(--ink);box-shadow:none}
+.btn.hijau{background:var(--g);box-shadow:0 4px 12px #12a15033}
+.btn.full{display:flex;width:100%;margin-top:10px}.btn.kecil{padding:8px 12px;font-size:.85rem;border-radius:10px}
+.btn:disabled{opacity:.45;box-shadow:none}
+
+/* kepala beranda */
+.top{background:linear-gradient(160deg,var(--o) 0%,var(--o2) 100%);color:#fff;padding:14px 14px 18px;border-radius:0 0 24px 24px}
+.top-row{display:flex;align-items:center;gap:10px}
+.antar{flex:1;min-width:0;background:none;border:0;text-align:left;color:#fff;display:flex;align-items:center;gap:8px}
+.antar i{font-style:normal;font-size:1.2rem;background:#ffffff2e;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none}
+.antar span{min-width:0}.antar small{display:block;font-size:.72rem;opacity:.85}
+.antar b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem}
+.ikonbtn{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#ffffff2e;font-size:1.2rem;flex:none;border:0}
+.ikonbtn span,.cnt{position:absolute;top:-2px;right:-2px;background:#fff;color:var(--o);border-radius:99px;font-size:.68rem;font-weight:800;min-width:18px;height:18px;padding:0 5px;display:grid;place-items:center}
+.cari-bar{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:0 12px;margin-top:12px;box-shadow:0 6px 18px #9a3a0a30}
+.cari-bar input{border:0;padding:13px 0;background:none}.cari-bar span{color:var(--mut)}
+.halo{font-size:1.35rem;font-weight:800;line-height:1.2;margin-top:12px}
+
+/* kepala halaman biasa */
+.kepala{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:#fff;padding:12px 14px;box-shadow:0 1px 0 var(--line)}
+.kepala .balik{border:0;background:none;font-size:1.4rem;width:32px}
+.kepala b{flex:1;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kepala .ikonbtn{background:var(--o-soft);color:var(--o)}.kepala .ikonbtn span{background:var(--o);color:#fff}
+.logo{font-weight:800;font-size:1.15rem}.logo em{font-style:normal;color:var(--o)}
+
+/* banner */
+.banner{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:14px -14px 0;padding:0 14px}
+.banner::-webkit-scrollbar,.gulir::-webkit-scrollbar,.kat::-webkit-scrollbar,.chips::-webkit-scrollbar,.mtabs::-webkit-scrollbar{display:none}
+.slide{flex:0 0 88%;scroll-snap-align:center;border-radius:var(--r);padding:16px;min-height:118px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;overflow:hidden}
+.slide b{font-size:1.1rem;line-height:1.25;display:block}.slide small{display:block;opacity:.9;margin-top:4px}
+.slide .em{font-size:3.4rem;flex:none;filter:drop-shadow(0 4px 6px #0003)}
+.slide .pill{display:inline-block;margin-top:8px;background:#fff;color:var(--ink);font-weight:700;font-size:.75rem;border-radius:99px;padding:4px 10px}
+.s1{background:linear-gradient(120deg,#ff3d6e,#ff8a00)}.s2{background:linear-gradient(120deg,#0fa06b,#4cc38a)}.s3{background:linear-gradient(120deg,#5b3cf0,#9b6bff)}
+.titik{display:flex;justify-content:center;gap:5px;margin-top:8px}.titik i{width:6px;height:6px;border-radius:9px;background:#d9cfc8}.titik i.on{width:16px;background:var(--o)}
+
+/* kategori */
+.kat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:calc((100% - 24px)/4.4);gap:12px 8px;overflow-x:auto;scrollbar-width:none;background:#fff;border-radius:var(--r);padding:14px 10px;margin-top:14px;box-shadow:var(--sh)}
+.kat a{text-align:center;font-size:.72rem;font-weight:600;line-height:1.2;cursor:pointer}
+.kat i{display:grid;place-items:center;width:50px;height:50px;margin:0 auto 6px;border-radius:16px;font-style:normal;font-size:1.6rem;background:var(--o-soft)}
+.kat a.on i{background:var(--o);box-shadow:0 4px 10px #ff5a1f44}.kat a.on{color:var(--o)}
+
+/* bagian */
+.sec{margin-top:18px}.sec-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+.sec-h h3{margin:0;font-size:1.02rem}.sec-h a{color:var(--o);font-weight:700;font-size:.82rem}
+.gulir{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px 6px}
+.flashbox{background:linear-gradient(180deg,#fff 0%,#fff 100%);border-radius:var(--r);padding:12px 0 8px;box-shadow:var(--sh)}
+.flashbox .sec-h{padding:0 12px}.flashbox .gulir{margin:0;padding:2px 12px 6px}
+.fl{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--o);font-size:1rem}
+.cd{display:flex;gap:3px}.cd b{background:var(--ink);color:#fff;border-radius:5px;font-size:.72rem;padding:2px 5px;min-width:22px;text-align:center}
+
+/* kartu produk ala marketplace */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pc{background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;position:relative;cursor:pointer}
+.gulir .pc{flex:0 0 132px}
+.pc .foto{aspect-ratio:1;position:relative;background:linear-gradient(135deg,#ffe9c9,#ffd8c7);display:grid;place-items:center;font-size:3.4rem}
+.pc .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.disk{position:absolute;top:0;right:0;background:var(--y);color:#7a2a00;font-weight:800;font-size:.7rem;padding:3px 6px;border-radius:0 0 0 10px}
+.lbl{position:absolute;left:6px;bottom:6px;background:var(--g);color:#fff;font-size:.62rem;font-weight:700;padding:2px 6px;border-radius:5px}
+.pc .isi{padding:8px 10px 10px;display:flex;flex-direction:column;gap:3px;flex:1}
+.pc .nm{font-size:.84rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.harga{color:var(--o);font-weight:800}.coret{color:#a99f98;text-decoration:line-through;font-size:.75rem;font-weight:500;margin-left:4px}
+.meta{font-size:.7rem;color:var(--mut);display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.pc .add{position:absolute;right:8px;bottom:8px}
+.add{width:30px;height:30px;border:0;border-radius:10px;background:var(--o);color:#fff;font-size:1.2rem;font-weight:700;line-height:1;box-shadow:0 3px 8px #ff5a1f44}
+.pc.off{opacity:.55}.pc.off .add{display:none}
+.bar-mini{height:5px;border-radius:9px;background:#ffe1d2;overflow:hidden;margin-top:3px}.bar-mini i{display:block;height:100%;background:linear-gradient(90deg,var(--o),var(--y))}
+
+/* kartu toko ala pesan antar */
+.tc{display:flex;gap:12px;background:#fff;border-radius:var(--r);padding:10px;box-shadow:var(--sh);margin-bottom:10px;position:relative}
+.tc .foto{width:86px;height:86px;border-radius:12px;flex:none;background:linear-gradient(135deg,#ffe9c9,#ffd8c7);display:grid;place-items:center;font-size:2.4rem;overflow:hidden;position:relative}
+.tc .foto img{width:100%;height:100%;object-fit:cover}
+.tc .foto .tutup{position:absolute;inset:0;background:#000a;color:#fff;font-size:.75rem;font-weight:700;display:grid;place-items:center}
+.tc .isi{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.tc b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:.76rem;color:var(--mut);align-items:center}
+.bintang{color:#e8a200;font-weight:700}
+.badge{display:inline-block;font-size:.68rem;font-weight:700;border-radius:6px;padding:2px 6px;background:var(--o-soft);color:var(--o)}
+.badge.hijau{background:var(--g-soft);color:var(--g)}
+.tc-g{flex:0 0 150px;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.tc-g .foto{height:90px;background:linear-gradient(135deg,#ffe9c9,#ffd8c7);display:grid;place-items:center;font-size:2.6rem;position:relative}
+.tc-g .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tc-g .isi{padding:8px 10px 10px}.tc-g b{display:block;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* chip filter */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}
+.chips button,.chips a{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-size:.82rem;font-weight:600}
+.chips .on{border-color:var(--o);background:var(--o-soft);color:var(--o)}
+
+/* halaman toko */
+.cover{height:190px;background:linear-gradient(135deg,#ffb48a,#ff8a4c);display:grid;place-items:center;font-size:5rem;position:relative;overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .ikonbtn{position:absolute;top:12px;background:#fff;color:var(--ink);box-shadow:var(--sh)}
+.cover .kiri{left:12px}.cover .kanan{right:12px}.cover .kanan span{background:var(--o);color:#fff}
+.tinfo{background:#fff;border-radius:20px;margin:-40px 14px 0;position:relative;padding:16px;box-shadow:0 6px 20px #5a2a0b1a}
+.tinfo h1{font-size:1.3rem;line-height:1.2}
+.tstat{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;border-top:1px solid var(--line);padding-top:12px;text-align:center}
+.tstat div+div{border-left:1px solid var(--line)}.tstat b{display:block;font-size:.95rem}.tstat small{color:var(--mut);font-size:.72rem}
+.mtabs{position:sticky;top:0;z-index:4;display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;background:var(--bg);padding:12px 14px 0;margin-top:6px;border-bottom:1px solid var(--line)}
+.mtabs a{flex:none;padding-bottom:10px;font-weight:600;font-size:.9rem;color:var(--mut);border-bottom:3px solid transparent}
+.mtabs a.on{color:var(--o);border-color:var(--o)}
+.menu h3{margin:18px 0 8px;scroll-margin-top:60px}
+.mi{display:flex;gap:12px;background:#fff;border-radius:14px;padding:10px;margin-bottom:8px;box-shadow:var(--sh);cursor:pointer;align-items:stretch}
+.mi .isi{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mi .desc{font-size:.78rem;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mi .foto{width:96px;height:96px;border-radius:12px;flex:none;position:relative;background:linear-gradient(135deg,#ffe9c9,#ffd8c7);display:grid;place-items:center;font-size:2.6rem;overflow:hidden}
+.mi .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mi .bawah{margin-top:auto;display:flex;align-items:center;justify-content:space-between}
+.mi.off{opacity:.55}
+.stepper{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:10px}
+.stepper button{width:30px;height:30px;border-radius:10px;border:1.5px solid var(--o);background:#fff;color:var(--o);font-weight:800;font-size:1.05rem;line-height:1}
+.stepper b{min-width:16px;text-align:center}
+
+/* bilah keranjang melayang */
+.cartbar{position:fixed;left:50%;transform:translateX(-50%);bottom:72px;width:calc(min(520px,100%) - 24px);z-index:7;display:flex;align-items:center;gap:12px;background:var(--o);color:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 10px 24px #ff5a1f55;animation:muncul .25s ease}
+.cartbar .ik{font-size:1.4rem;position:relative}.cartbar .ik .cnt{top:-6px;right:-10px}
+.cartbar .t{flex:1;min-width:0}.cartbar small{display:block;opacity:.9;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cartbar b.total{font-size:1.02rem}
+@keyframes muncul{from{transform:translate(-50%,20px);opacity:0}}
+
+/* nav bawah */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);z-index:6;display:flex;background:#fff;box-shadow:0 -1px 0 var(--line),0 -4px 16px #0000000a;padding:6px 0 max(8px,env(safe-area-inset-bottom))}
+.nav a{flex:1;text-align:center;font-size:.68rem;color:var(--mut);font-weight:600;position:relative}
+.nav i{display:block;font-style:normal;font-size:1.3rem;line-height:1.5;filter:grayscale(1);opacity:.7}
+.nav a.on{color:var(--o)}.nav a.on i{filter:none;opacity:1}
+
+/* lembar bawah (detail produk) */
+.lapis{position:fixed;inset:0;z-index:20;background:#0007;display:flex;align-items:flex-end;justify-content:center;animation:pudar .2s}
+@keyframes pudar{from{opacity:0}}
+.sheet{background:#fff;width:min(520px,100%);border-radius:22px 22px 0 0;max-height:92vh;overflow:auto;animation:naik .25s ease;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+@keyframes naik{from{transform:translateY(40%)}}
+.sheet .foto{aspect-ratio:16/11;background:linear-gradient(135deg,#ffe9c9,#ffd8c7);display:grid;place-items:center;font-size:6rem;position:relative}
+.sheet .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sheet .x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;box-shadow:var(--sh);font-size:1rem;z-index:1}
+.sheet .isi{padding:16px}.sheet h2{margin:0 0 4px;font-size:1.2rem}
+.sheet .aksi{display:flex;gap:12px;align-items:center;padding:12px 16px 0;border-top:1px solid var(--line)}
+.sheet .aksi .btn{flex:1;margin:0}
+
+/* blok & formulir */
+.blok{background:#fff;border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+.blok h3{display:flex;align-items:center;gap:6px}
+.form label{display:block;font-size:.84rem;font-weight:600;margin-bottom:12px}
+.form label input,.form label select,.form label textarea{margin-top:5px;font-weight:400}
+.form small{font-weight:400;color:var(--mut)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sum .row{padding:3px 0;font-size:.9rem}.sum .row.tot{border-top:1px dashed var(--line);margin-top:6px;padding-top:10px;font-size:1rem}
+.addr{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.addr .pinbulat{width:40px;height:40px;border-radius:50%;background:var(--o-soft);display:grid;place-items:center;font-size:1.2rem;flex:none}
+.addr .t{flex:1;min-width:0}.addr b{display:block}.addr .ubah{color:var(--o);font-weight:700;font-size:.84rem;flex:none}
+.addr.kosong .pinbulat{background:#fff1c7}
+.addr.galat{outline:2px solid #e5484d;outline-offset:4px;border-radius:8px}
+.pilihan{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;font-weight:600;font-size:.9rem}
+.pilihan input{width:20px;height:20px;margin:0;accent-color:var(--o);flex:none}
+.pilihan:has(input:checked){border-color:var(--o);background:var(--o-soft)}
+.pilihan small{display:block;font-weight:400;color:var(--mut)}
+.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-of-type{border:0}
+.item .t{flex:1;min-width:0}.item .t b{display:block;font-size:.9rem}
+.item .ft{width:52px;height:52px;border-radius:10px;background:var(--o-soft);display:grid;place-items:center;font-size:1.6rem;overflow:hidden;flex:none}.item .ft img{width:100%;height:100%;object-fit:cover}
+.bayarbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);z-index:8;background:#fff;display:flex;align-items:center;gap:12px;padding:10px 14px max(12px,env(safe-area-inset-bottom));box-shadow:0 -4px 16px #0000001a}
+.bayarbar .t{flex:1}.bayarbar small{display:block;color:var(--mut);font-size:.72rem}.bayarbar b{font-size:1.1rem;color:var(--o)}
+.bayarbar .btn{padding:13px 22px}
+body.checkout{padding-bottom:90px}body.checkout .nav{display:none}
+
+/* status pesanan */
+.stat-h{background:linear-gradient(160deg,var(--o),var(--o2));color:#fff;border-radius:var(--r);padding:18px;display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.stat-h .em{font-size:3rem}.stat-h b{font-size:1.2rem;display:block}.stat-h small{opacity:.9}
+.stat-h.selesai{background:linear-gradient(160deg,#0fa06b,#4cc38a)}.stat-h.batal{background:#8a817b}
+.tl{list-style:none;position:relative;margin:4px 0 0 6px}
+.tl li{position:relative;padding:0 0 16px 24px;color:var(--mut);font-size:.9rem}
+.tl li:before{content:"";position:absolute;left:0;top:4px;width:12px;height:12px;border-radius:50%;background:#e2d9d2}
+.tl li:after{content:"";position:absolute;left:5px;top:18px;bottom:-2px;width:2px;background:#e2d9d2}
+.tl li:last-child:after{display:none}
+.tl li.done{color:var(--ink);font-weight:700}.tl li.done:before{background:var(--o);box-shadow:0 0 0 4px var(--o-soft)}.tl li.done:after{background:var(--o)}
+.bintang-input{display:flex;gap:6px;font-size:2rem;justify-content:center;margin:6px 0 10px}
+.bintang-input label{cursor:pointer;filter:grayscale(1);opacity:.4}
+.bintang-input input{display:none}
+.bintang-input label.on{filter:none;opacity:1}
+
+/* umum */
+.tag{display:inline-block;background:#fff1c7;color:#8a5a00;border-radius:99px;padding:2px 10px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.tag.hijau{background:var(--g-soft);color:var(--g)}.tag.merah{background:#ffe5e5;color:#c0262d}.tag.biru{background:#e6efff;color:#2f5fd0}
+.tabs{display:flex;gap:6px;margin:6px 0 12px;background:#fff;border-radius:12px;padding:4px;box-shadow:var(--sh)}
+.tabs a{flex:1;text-align:center;padding:9px 6px;border-radius:9px;font-weight:700;font-size:.85rem;color:var(--mut)}.tabs a.on{background:var(--o);color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.acts form{display:contents}
+.flash{background:#fff1c7;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:#1f1712ee;color:#fff;padding:10px 16px;border-radius:12px;font-size:.85rem;z-index:30;animation:pudar .2s;max-width:90%;text-align:center}
+.empty{text-align:center;padding:40px 10px}.empty .em{font-size:3rem}.empty p{color:var(--mut);margin:8px 0 14px}
+.qris{display:block;max-width:240px;width:100%;margin:10px auto;border-radius:12px}
+.heroj{background:linear-gradient(160deg,var(--o),var(--o2));color:#fff;border-radius:var(--r);padding:20px 18px;margin-bottom:12px}
+.heroj h1{font-size:1.4rem;line-height:1.2}.heroj ul{margin:10px 0 0 18px;font-size:.88rem}
+.demo{background:var(--ink);color:#fff;text-align:center;font-size:.72rem;padding:5px 10px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.kpi div{background:#fff;border-radius:14px;padding:12px;box-shadow:var(--sh)}.kpi b{display:block;font-size:1.1rem}.kpi small{color:var(--mut);font-size:.72rem}
+.petabox{margin-bottom:12px}
+
+/* pemilih alamat */
+.al{position:fixed;inset:0;z-index:40;background:#fff;display:flex;flex-direction:column;max-width:520px;margin:0 auto;animation:pudar .15s}
+.al-atas{display:flex;align-items:center;gap:8px;padding:12px 12px 6px}
+.al-x{border:0;background:none;font-size:1.4rem;width:36px;height:36px;border-radius:50%}
+.al-judul{font-weight:800;font-size:1.05rem}
+.al-kotak{display:flex;align-items:center;gap:8px;margin:6px 14px 8px;background:#f5f0ec;border-radius:12px;padding:0 12px;border:1.5px solid transparent}
+.al-kotak:focus-within{border-color:var(--o);background:#fff}
+.al-kotak input{border:0;background:none;padding:13px 0}.al-kotak input::-webkit-search-cancel-button{display:none}
+.al-hps{border:0;background:#d9d0ca;color:#fff;width:20px;height:20px;border-radius:50%;font-size:.65rem;flex:none}
+.al-isi{flex:1;overflow:auto;padding:0 6px}
+.al-baris{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:12px 10px;border-bottom:1px solid var(--line)}
+.al-baris span{min-width:0;flex:1}.al-baris b{display:block;font-weight:600;font-size:.92rem}.al-baris u{text-decoration:none;color:var(--o);font-weight:800}
+.al-baris small{display:block;color:var(--mut);font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.al-baris.muat{opacity:.5}
+.al-i{font-style:normal;width:36px;height:36px;border-radius:50%;background:#f5f0ec;display:grid;place-items:center;flex:none}.al-i.biru{background:#e6efff;color:#2f5fd0;font-weight:800}
+.al-sub{padding:14px 10px 4px;font-size:.78rem;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.al-kosong{padding:22px 14px 8px;text-align:center;color:var(--mut);font-size:.9rem}
+.al-putar{display:inline-block;width:14px;height:14px;border:2px solid #ddd;border-top-color:var(--o);border-radius:50%;animation:putar .7s linear infinite;vertical-align:-2px}
+@keyframes putar{to{transform:rotate(1turn)}}
+.al-kaki{font-size:.68rem;color:#b3a9a2;text-align:center;padding:6px}
+.al-peta{flex:1;position:relative;min-height:0}
+.al-map{position:absolute;inset:0;background:#e9e4df;z-index:0;isolation:isolate}
+.al-pin{position:absolute;left:50%;top:50%;z-index:2;pointer-events:none;transform:translate(-50%,-100%);transition:transform .15s}
+.al-pin span{display:block;width:34px;height:34px;border-radius:50% 50% 50% 0;background:var(--o);transform:rotate(-45deg);box-shadow:0 4px 10px #0004;position:relative}
+.al-pin span:after{content:"";position:absolute;inset:11px;background:#fff;border-radius:50%}
+.al-pin:after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:4px;margin-left:-5px;border-radius:50%;background:#0005}
+.al-pin.naik{transform:translate(-50%,-125%)}
+.al-tip{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:2;background:#1f1712dd;color:#fff;font-size:.75rem;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.al-x.bulat{position:absolute;left:12px;top:10px;z-index:3;background:#fff;box-shadow:var(--sh)}
+.al-gps{position:absolute;right:14px;bottom:16px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 10px #0003;font-size:1.3rem;color:#2f5fd0;font-weight:800}
+.al-kartu{padding:16px 16px max(16px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0;box-shadow:0 -6px 20px #0000001a;margin-top:-16px;background:#fff;position:relative;z-index:3}
+.al-nama{font-weight:800;font-size:1.02rem}.al-alm{color:var(--mut);font-size:.84rem;min-height:1.2em;margin-bottom:10px}
+.al-lbl{display:block;font-size:.82rem;font-weight:600}.al-lbl small{color:var(--mut);font-weight:400}.al-lbl input{margin-top:5px}
+.al-chip{display:flex;gap:8px;margin-top:10px}.al-chip button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px;font-size:.82rem;font-weight:600}
+.al-chip button.on{border-color:var(--o);color:var(--o);background:var(--o-soft)}
+.leaflet-control-attribution{font-size:9px!important}
+</style></head><body><div id="app"></div>
 <script>
-/* Pilih titik: peta OpenStreetMap (gratis), arah dibuka di Google Maps */
-function initPeta(){
-  document.querySelectorAll('.petabox').forEach(box=>{
-    if(box.dataset.on) return; box.dataset.on=1;
-    const lat=box.querySelector('[name=lat]'), lng=box.querySelector('[name=lng]'), info=box.querySelector('.petainfo'), el=box.querySelector('.peta');
-    let map, pin;
-    function set(a,o,geser){
-      lat.value=a.toFixed(6); lng.value=o.toFixed(6);
-      info.innerHTML='✅ Titik dipilih · <a target="_blank" rel="noopener" href="https://www.google.com/maps?q='+lat.value+','+lng.value+'">cek di Google Maps</a>';
-      if(!map) return;
-      if(!pin){ pin=L.marker([a,o],{draggable:true}).addTo(map); pin.on('dragend',()=>{const p=pin.getLatLng();set(p.lat,p.lng)}); } else pin.setLatLng([a,o]);
-      if(geser) map.setView([a,o],17);
+/* Isi gmapsKey dengan API key Google Maps (Maps JavaScript API + Places API (New) + Geocoding API) untuk memakai saran tempat Google. Kosongkan untuk OpenStreetMap gratis. */
+window.PK_CONFIG={gmapsKey:''};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>/* PasarKendari · Pemilih alamat ala Grab
+   1) Ketik kata kunci → pilih dari saran tempat
+   2) Pastikan titik di peta (pin diam di tengah, peta digeser)
+   3) Tambah patokan + label (Rumah/Kantor), lalu simpan
+   Penyedia: Google Maps bila PK_CONFIG.gmapsKey diisi, selain itu OpenStreetMap (Photon + Nominatim) gratis. */
+(function(){
+const CFG=window.PK_CONFIG||{};
+const PUSAT={lat:-3.99,lng:122.515}, KOTAK={w:122.33,s:-4.16,e:122.72,n:-3.86};
+const SIMPAN='pk_alamat_list', AKTIF='pk_alamat';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const baca=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const tulis=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const bersih=a=>[...new Set(a.filter(Boolean).map(String))];
+const potong=t=>bersih(String(t||'').split(', ')).filter(x=>!/^\d{5}$|^Indonesia$|^Sulawesi/.test(x));
+
+/* ---------- Penyedia OpenStreetMap ---------- */
+const OSM={
+  async cari(q,sinyal){
+    const u='https://photon.komoot.io/api/?limit=8&lat='+PUSAT.lat+'&lon='+PUSAT.lng+'&bbox='+[KOTAK.w,KOTAK.s,KOTAK.e,KOTAK.n].join(',')+'&q='+encodeURIComponent(q);
+    try{
+      const j=await (await fetch(u,{signal:sinyal})).json();
+      return (j.features||[]).map(f=>{const p=f.properties||{},c=f.geometry.coordinates;
+        const jalan=[p.street,p.housenumber].filter(Boolean).join(' ');
+        const nama=p.name||jalan||p.district||p.city||'Tanpa nama';
+        return {nama,alamat:bersih([jalan!==nama&&jalan,p.district||p.locality,p.city||p.county]).join(', '),lat:c[1],lng:c[0]}});
+    }catch(e){
+      if(e.name==='AbortError') throw e;
+      const r=await (await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=6&accept-language=id&bounded=1&viewbox='+[KOTAK.w,KOTAK.n,KOTAK.e,KOTAK.s].join(',')+'&q='+encodeURIComponent(q),{signal:sinyal})).json();
+      return r.map(x=>{const b=potong(x.display_name);return {nama:b[0]||q,alamat:b.slice(1,4).join(', '),lat:+x.lat,lng:+x.lon}});
     }
-    if(window.L){
-      map=L.map(el).setView([-3.985,122.515],12);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
-      map.on('click',e=>set(e.latlng.lat,e.latlng.lng));
-    } else el.textContent='Peta tidak termuat. Pakai tombol Lokasi saya.';
-    if(lat.value && lng.value) set(+lat.value,+lng.value,true);
-    box.querySelector('.gps').onclick=()=>{
-      if(!navigator.geolocation){info.textContent='HP ini tidak mendukung lokasi. Ketuk peta.';return}
-      info.textContent='Mencari lokasi…';
-      navigator.geolocation.getCurrentPosition(p=>set(p.coords.latitude,p.coords.longitude,true),
-        ()=>{info.textContent='Lokasi tidak bisa dibaca. Izinkan akses lokasi, atau ketuk peta.'},{enableHighAccuracy:true,timeout:15000});
+  },
+  async balik(lat,lng){
+    const j=await (await fetch('https://nominatim.openstreetmap.org/reverse?format=json&accept-language=id&zoom=18&lat='+lat+'&lon='+lng)).json();
+    const b=potong(j.display_name); if(!b.length) return null;
+    return {nama:b[0],alamat:b.slice(1,4).join(', ')};
+  },
+  peta(el,c){
+    if(!window.L) return null;
+    const m=L.map(el,{zoomControl:false,attributionControl:true}).setView([c.lat,c.lng],17);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);
+    return {ke:(a,o)=>m.setView([a,o],17,{animate:false}),tengah:()=>{const x=m.getCenter();return {lat:x.lat,lng:x.lng}},
+      gerak:(mulai,selesai)=>{m.on('movestart',mulai);m.on('moveend',selesai)},hapus:()=>m.remove()};
+  }
+};
+
+/* ---------- Penyedia Google Maps (butuh API key) ---------- */
+let gLib=null;
+function muatGoogle(){
+  if(gLib) return gLib;
+  gLib=new Promise((ok,gagal)=>{
+    window.__pkG=()=>ok(); const s=document.createElement('script');
+    s.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(CFG.gmapsKey)+'&v=weekly&loading=async&language=id&region=ID&libraries=places,geocoding&callback=__pkG';
+    s.onerror=gagal; document.head.appendChild(s);
+  }).then(async()=>({places:await google.maps.importLibrary('places'),maps:await google.maps.importLibrary('maps'),geo:await google.maps.importLibrary('geocoding')}));
+  return gLib;
+}
+let token=null;
+const GOOGLE={
+  async cari(q){
+    const g=await muatGoogle(); token=token||new g.places.AutocompleteSessionToken();
+    const {suggestions}=await g.places.AutocompleteSuggestion.fetchAutocompleteSuggestions({input:q,sessionToken:token,language:'id',region:'id',
+      locationRestriction:{west:KOTAK.w,south:KOTAK.s,east:KOTAK.e,north:KOTAK.n},origin:PUSAT});
+    return suggestions.filter(s=>s.placePrediction).map(s=>{const p=s.placePrediction;
+      return {nama:(p.mainText||p.text).toString(),alamat:p.secondaryText?p.secondaryText.toString():'',
+        ambil:async()=>{const pl=p.toPlace();await pl.fetchFields({fields:['location','formattedAddress']});token=null;return {lat:pl.location.lat(),lng:pl.location.lng()}}}});
+  },
+  async balik(lat,lng){
+    const g=await muatGoogle(); const r=await new g.geo.Geocoder().geocode({location:{lat,lng}});
+    const b=potong(r.results[0]&&r.results[0].formatted_address); if(!b.length) return null;
+    return {nama:b[0],alamat:b.slice(1,4).join(', ')};
+  },
+  async peta(el,c){
+    const g=await muatGoogle();
+    const m=new g.maps.Map(el,{center:c,zoom:17,disableDefaultUI:true,gestureHandling:'greedy',clickableIcons:false});
+    return {ke:(a,o)=>{m.setCenter({lat:a,lng:o});m.setZoom(17)},tengah:()=>{const x=m.getCenter();return {lat:x.lat(),lng:x.lng()}},
+      gerak:(mulai,selesai)=>{m.addListener('dragstart',mulai);m.addListener('idle',selesai)},hapus:()=>{}};
+  }
+};
+const P=CFG.gmapsKey?GOOGLE:OSM;
+
+/* ---------- Simpanan ---------- */
+const daftar=()=>baca(SIMPAN)||[];
+function ingat(a){const l=daftar().filter(x=>!(Math.abs(x.lat-a.lat)<1e-4&&Math.abs(x.lng-a.lng)<1e-4)&&!(a.label!=='Lainnya'&&x.label===a.label));l.unshift(a);tulis(SIMPAN,l.slice(0,6))}
+const aktif=()=>baca(AKTIF);
+function pakai(a){tulis(AKTIF,a);document.dispatchEvent(new CustomEvent('pk:alamat',{detail:a}))}
+const ikon=l=>({Rumah:'🏠',Kantor:'🏢'}[l]||'📍');
+
+/* ---------- Layar ---------- */
+function buka(o={}){
+  const d=document.createElement('div'); d.className='al';
+  document.body.appendChild(d); document.body.classList.add('kunci');
+  let ctrl=null,tunda=null,peta=null,titik=null,info=null,urut=0;
+  const tutup=()=>{clearTimeout(tunda);ctrl&&ctrl.abort();peta&&peta.hapus();d.remove();document.body.classList.remove('kunci')};
+  const awal=o.awal&&o.awal.lat?o.awal:null;
+
+  function layarCari(){
+    peta&&peta.hapus(); peta=null;
+    d.innerHTML=`<div class="al-atas"><button type="button" class="al-x" aria-label="Kembali">←</button><div class="al-judul">${esc(o.judul||'Mau diantar ke mana?')}</div></div>
+    <div class="al-kotak"><span>🔍</span><input type="search" enterkeyhint="search" autocomplete="off" placeholder="Ketik nama jalan, gedung, atau tempat"><button type="button" class="al-hps" hidden aria-label="Hapus">✕</button></div>
+    <div class="al-isi"></div><div class="al-kaki">${CFG.gmapsKey?'Saran tempat dari Google Maps':'Saran tempat dari OpenStreetMap'}</div>`;
+    const inp=d.querySelector('input'), isi=d.querySelector('.al-isi'), hps=d.querySelector('.al-hps');
+    d.querySelector('.al-x').onclick=tutup;
+    function awalan(){
+      const l=daftar();
+      isi.innerHTML=`<button type="button" class="al-baris" data-a="gps"><i class="al-i biru">◎</i><span><b>Pakai lokasi saat ini</b><small>Izinkan akses lokasi di HP</small></span></button>
+      <button type="button" class="al-baris" data-a="peta"><i class="al-i">🗺️</i><span><b>Pilih lewat peta</b><small>Geser peta sampai pin tepat</small></span></button>`
+      +(l.length?'<div class="al-sub">Alamat tersimpan</div>'+l.map((a,i)=>`<button type="button" class="al-baris" data-s="${i}"><i class="al-i">${ikon(a.label)}</i><span><b>${esc(a.label&&a.label!=='Lainnya'?a.label:a.nama)}</b><small>${esc([a.label&&a.label!=='Lainnya'?a.nama:'',a.alamat,a.detail].filter(Boolean).join(' · '))}</small></span></button>`).join(''):'');
+    }
+    function hasil(list,q){
+      if(!list.length){isi.innerHTML=`<div class="al-kosong">Tidak ada saran untuk “${esc(q)}”.<br>Coba kata lain, atau</div><button type="button" class="al-baris" data-a="peta"><i class="al-i">🗺️</i><span><b>Pilih lewat peta</b><small>Tentukan titiknya sendiri</small></span></button>`;return}
+      isi._l=list;
+      isi.innerHTML=list.map((s,i)=>`<button type="button" class="al-baris" data-h="${i}"><i class="al-i">📍</i><span><b>${tebal(s.nama,q)}</b><small>${esc(s.alamat)}</small></span></button>`).join('')
+       +'<button type="button" class="al-baris" data-a="peta"><i class="al-i">🗺️</i><span><b>Tidak ada di daftar?</b><small>Pilih titik lewat peta</small></span></button>';
+    }
+    const tebal=(t,q)=>{const i=t.toLowerCase().indexOf(q.toLowerCase());return i<0?esc(t):esc(t.slice(0,i))+'<u>'+esc(t.slice(i,i+q.length))+'</u>'+esc(t.slice(i+q.length))};
+    inp.oninput=()=>{
+      const q=inp.value.trim(); hps.hidden=!q; clearTimeout(tunda); ctrl&&ctrl.abort();
+      if(q.length<3){awalan();return}
+      isi.innerHTML='<div class="al-kosong"><span class="al-putar"></span> Mencari…</div>';
+      tunda=setTimeout(async()=>{ctrl=new AbortController();const n=++urut;
+        try{const l=await P.cari(q,ctrl.signal); if(n===urut) hasil(l,q)}
+        catch(e){ if(e.name!=='AbortError'&&n===urut) isi.innerHTML='<div class="al-kosong">Pencarian gagal. Periksa internet, atau pilih lewat peta.</div><button type="button" class="al-baris" data-a="peta"><i class="al-i">🗺️</i><span><b>Pilih lewat peta</b></span></button>'}
+      },350);
     };
-    const form=box.closest('form');
-    if(box.dataset.wajib && form) form.addEventListener('submit',e=>{ if(!lat.value){e.preventDefault();e.stopImmediatePropagation();info.textContent='⚠️ Pilih titik lokasi dulu.';box.scrollIntoView({block:'center'})} },true);
-  });
+    hps.onclick=()=>{inp.value='';inp.oninput();inp.focus()};
+    isi.onclick=async e=>{
+      const b=e.target.closest('.al-baris'); if(!b) return;
+      if(b.dataset.a==='gps') return gps(true);
+      if(b.dataset.a==='peta') return layarPeta(awal||aktif()||PUSAT,null);
+      if(b.dataset.s!=null){const a=daftar()[b.dataset.s]; selesai(a); return}
+      const s=isi._l[b.dataset.h]; b.classList.add('muat');
+      try{ const k=s.ambil?await s.ambil():s; layarPeta(k,{nama:s.nama,alamat:s.alamat}) }
+      catch(err){ b.classList.remove('muat'); alert('Tempat itu gagal dimuat. Coba lagi.') }
+    };
+    awalan(); setTimeout(()=>inp.focus(),60);
+  }
+
+  function gps(pindah){
+    if(!navigator.geolocation){ if(pindah) layarPeta(PUSAT,null,'Lokasi tidak didukung. Geser peta sampai pin tepat.'); return }
+    const t=d.querySelector('.al-baris[data-a=gps] small'); if(t) t.textContent='Membaca lokasi…';
+    navigator.geolocation.getCurrentPosition(p=>{ if(!d.isConnected) return; const c={lat:p.coords.latitude,lng:p.coords.longitude};
+      if(peta){peta.ke(c.lat,c.lng);geser(c)} else layarPeta(c,null) },
+      ()=>{ if(t) t.textContent='Lokasi tidak terbaca. Pilih lewat peta.'; else if(peta) d.querySelector('.al-nama').textContent='Lokasi tidak terbaca. Geser peta sampai pin tepat.' },
+      {enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+  }
+
+  async function layarPeta(c,nama,pesan){
+    const lama=(awal&&Math.abs(awal.lat-c.lat)<1e-6&&Math.abs(awal.lng-c.lng)<1e-6)?awal:{};
+    d.innerHTML=`<div class="al-peta"><div class="al-map"></div><div class="al-pin"><span></span></div><div class="al-tip">Geser peta untuk menyesuaikan titik</div>
+      <button type="button" class="al-x bulat" aria-label="Kembali">←</button><button type="button" class="al-gps" aria-label="Lokasi saya">◎</button></div>
+      <div class="al-kartu"><div class="al-nama">${esc(pesan||'Mencari alamat…')}</div><div class="al-alm"></div>
+      <label class="al-lbl">Detail alamat <small>(opsional)</small><input class="al-det" maxlength="120" placeholder="No. rumah, warna pagar, patokan" value="${esc(lama.detail||'')}"></label>
+      ${o.simpan===false?'':`<div class="al-chip">${['Rumah','Kantor','Lainnya'].map(l=>`<button type="button" data-l="${l}" class="${(lama.label||'Lainnya')===l?'on':''}">${ikon(l)} ${l}</button>`).join('')}</div>`}
+      <button type="button" class="btn full al-ok" disabled>Konfirmasi alamat</button></div>`;
+    d.querySelector('.al-x').onclick=layarCari;
+    d.querySelector('.al-gps').onclick=()=>gps(false);
+    d.querySelectorAll('.al-chip button').forEach(b=>b.onclick=()=>{d.querySelectorAll('.al-chip button').forEach(x=>x.classList.toggle('on',x===b))});
+    d.querySelector('.al-ok').onclick=()=>{
+      const lbl=d.querySelector('.al-chip .on');
+      selesai({lat:+titik.lat.toFixed(6),lng:+titik.lng.toFixed(6),nama:info?info.nama:'Titik di peta',alamat:info?info.alamat:'',detail:d.querySelector('.al-det').value.trim(),label:lbl?lbl.dataset.l:'Lainnya'});
+    };
+    try{ peta=await P.peta(d.querySelector('.al-map'),c) }catch(e){ peta=null }
+    if(!d.isConnected) return;
+    if(!peta) d.querySelector('.al-tip').textContent='Peta tidak termuat, titik tetap dipakai.';
+    else peta.gerak(()=>{d.querySelector('.al-pin').classList.add('naik');d.querySelector('.al-ok').disabled=true},
+      ()=>{d.querySelector('.al-pin').classList.remove('naik');const t=peta.tengah();if(titik&&Math.abs(t.lat-titik.lat)<1e-6&&Math.abs(t.lng-titik.lng)<1e-6)return d.querySelector('.al-ok').disabled=false;geser(t)});
+    geser(c,nama);
+  }
+  function geser(c,nama){
+    titik=c; const n=++urut, ok=d.querySelector('.al-ok'), nm=d.querySelector('.al-nama'), al=d.querySelector('.al-alm');
+    ok.disabled=false;
+    if(nama){info=nama;nm.textContent=nama.nama;al.textContent=nama.alamat;return}
+    info=null; nm.textContent='Mencari alamat…'; al.textContent='';
+    clearTimeout(tunda);
+    tunda=setTimeout(async()=>{
+      let r=null; try{r=await P.balik(c.lat,c.lng)}catch(e){}
+      if(n!==urut||!d.isConnected) return;
+      info=r; nm.textContent=r?r.nama:'Titik terpilih'; al.textContent=r?r.alamat:'Nama jalan tidak ditemukan, kurir akan mengikuti titik pin.';
+    },700);
+  }
+  function selesai(a){ if(o.simpan!==false){ingat(a);pakai(a)} tutup(); o.selesai&&o.selesai(a) }
+
+  if(o.langsungPeta&&awal) layarPeta(awal,{nama:awal.nama,alamat:awal.alamat}); else layarCari();
+}
+const jarak=(a,b)=>{const R=6371,r=Math.PI/180,x=(b.lat-a.lat)*r,y=(b.lng-a.lng)*r,h=Math.sin(x/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+window.PKAlamat={buka,aktif,pakai,daftar,jarak,esc,gmaps:a=>'https://www.google.com/maps/dir/?api=1&destination='+(+a.lat)+','+(+a.lng)};
+})();
+</script>
+<script>/* PasarKendari DEMO · semua data contoh, disimpan di HP pengguna saja */
+const A=window.PKAlamat, esc=A.esc, $=s=>document.querySelector(s);
+const KAT={makanan:['Makanan','🍛'],minuman:['Minuman','🧋'],jajanan:['Kue & Jajanan','🍩'],sembako:['Sembako','🍚'],segar:['Sayur & Ikan','🐟'],harian:['Kebutuhan Harian','🧴'],kopi:['Kopi','☕'],promo:['Promo','🏷️']};
+/* nama, kategori, kecamatan, lat, lng, rating, ulasan, ongkir, emoji, jam */
+const TOKO=[
+ ['Dapur Contoh Mandonga','makanan','Mandonga',-3.9706,122.5151,4.8,212,5000,'🍛','08.00–21.00'],
+ ['Warung Contoh Kadia','sembako','Kadia',-3.9845,122.5146,4.7,96,4000,'🍚','07.00–22.00'],
+ ['Kue Contoh Poasia','jajanan','Poasia',-4.0210,122.5330,4.9,154,6000,'🍩','09.00–20.00'],
+ ['Pasar Segar Contoh','segar','Kambu',-4.0050,122.5218,4.6,61,7000,'🐟','05.00–12.00'],
+ ['Kopi Contoh Wua-Wua','kopi','Wua-Wua',-3.9960,122.5080,4.8,330,5000,'☕','10.00–23.00'],
+];
+/* toko, nama, harga, harga coret, kategori, emoji, terjual, deskripsi */
+const P=[
+ [0,'Nasi kuning ikan',15000,18000,'makanan','🍛',540,'Nasi kuning, ikan tongkol balado, telur, sambal.'],
+ [0,'Sinonggi ikan kuah kuning',25000,0,'makanan','🍲',388,'Sinonggi sagu dengan ikan kuah kuning dan sayur bening.'],
+ [0,'Ayam geprek',18000,22000,'makanan','🍗',812,'Ayam krispi digeprek sambal bawang, pilih level pedas di catatan.'],
+ [0,'Es teh manis',5000,0,'minuman','🧋',920,'Teh manis dingin, gelas besar.'],
+ [1,'Beras 5 kg',75000,82000,'sembako','🍚',134,'Beras putih pulen kemasan 5 kg.'],
+ [1,'Telur 1 rak',58000,0,'sembako','🥚',201,'Telur ayam negeri isi 30 butir.'],
+ [1,'Minyak goreng 1 L',20000,23000,'sembako','🛢️',305,'Minyak goreng sawit kemasan 1 liter.'],
+ [1,'Sabun cuci piring',12000,0,'harian','🧴',97,'Sabun cuci piring 750 ml.'],
+ [2,'Bagea sagu',20000,0,'jajanan','🍪',260,'Kue khas Sulawesi dari sagu, renyah.'],
+ [2,'Donat isi 6',30000,36000,'jajanan','🍩',178,'Donat kentang aneka topping isi 6.'],
+ [2,'Pisang ijo',12000,0,'jajanan','🍌',143,'Pisang ijo dengan bubur sumsum dan sirup.'],
+ [3,'Ikan segar 1 kg',40000,0,'segar','🐟',88,'Ikan laut segar tangkapan pagi, bisa minta dibersihkan.'],
+ [3,'Sayur campur',10000,12000,'segar','🥬',120,'Paket sayur kangkung, bayam, dan kacang panjang.'],
+ [4,'Kopi susu gula aren',18000,22000,'kopi','☕',1020,'Espresso, susu segar, gula aren.'],
+ [4,'Roti bakar cokelat',15000,0,'makanan','🍞',350,'Roti bakar tebal isi cokelat keju.'],
+];
+const ST=['Menunggu toko','Pesanan disiapkan','Sedang diantar','Pesanan selesai'], STE=['🧾','👩‍🍳','🛵','✅'];
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const rb=n=>n>=1000?(n/1000).toLocaleString('id-ID',{maximumFractionDigits:1})+'rb':n;
+const load=()=>{try{return JSON.parse(localStorage.getItem('pkdemo2'))}catch(e){return null}};
+let S=load()||{cart:{t:null,i:{}},orders:[],nama:''};
+const save=()=>{try{localStorage.setItem('pkdemo2',JSON.stringify(S))}catch(e){}};
+const titikT=t=>({lat:TOKO[t][3],lng:TOKO[t][4]});
+const asal=()=>A.aktif()||{lat:-3.99,lng:122.515};
+const km=t=>A.jarak(asal(),titikT(t));
+const kmT=t=>km(t).toLocaleString('id-ID',{maximumFractionDigits:1})+' km';
+const eta=t=>{const m=Math.round(12+km(t)*3);return m+'–'+(m+10)+' mnt'};
+const disk=p=>p[3]?Math.round((1-p[2]/p[3])*100):0;
+
+function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+function tanya(teks,ya='Ya'){return new Promise(r=>{const l=document.createElement('div');l.className='lapis';
+ l.innerHTML=`<div class="sheet"><div class="isi"><h2>Ganti keranjang?</h2><p class="muted">${esc(teks)}</p></div><div class="aksi"><button class="btn abu">Batal</button><button class="btn">${ya}</button></div></div>`;
+ document.body.appendChild(l);const [b,y]=l.querySelectorAll('.aksi .btn');b.onclick=()=>{l.remove();r(false)};y.onclick=()=>{l.remove();r(true)};l.onclick=e=>{if(e.target===l){l.remove();r(false)}}})}
+
+/* ---------- keranjang ---------- */
+const jumlah=()=>Object.values(S.cart.i).reduce((a,b)=>a+b,0);
+const subtotal=()=>Object.entries(S.cart.i).reduce((a,[i,q])=>a+P[i][2]*q,0);
+async function tambah(i,q=1){
+  const t=P[i][0];
+  if(S.cart.t!==null&&S.cart.t!==t&&jumlah()){ if(!await tanya('Keranjangmu berisi pesanan dari '+TOKO[S.cart.t][0]+'. Satu pesanan hanya dari satu toko.','Ganti')) return; S.cart={t:null,i:{}} }
+  S.cart.t=t; S.cart.i[i]=(S.cart.i[i]||0)+q; save(); toast(P[i][1]+' masuk keranjang'); segar();
+}
+function ubah(i,d){S.cart.i[i]=(S.cart.i[i]||0)+d;if(S.cart.i[i]<1)delete S.cart.i[i];if(!jumlah())S.cart.t=null;save();segar()}
+function segar(){ if(location.hash==='#checkout'){render();return} pasang() }
+function pasang(){ // perbarui tombol tambah & bilah keranjang tanpa memuat ulang halaman
+  document.querySelectorAll('[data-step]').forEach(el=>{const i=+el.dataset.step,q=S.cart.i[i]||0;el.innerHTML=q?`<span class="stepper"><button onclick="event.stopPropagation();ubah(${i},-1)">−</button><b>${q}</b><button onclick="event.stopPropagation();ubah(${i},1)">+</button></span>`:`<button class="add" onclick="event.stopPropagation();tambah(${i})" aria-label="Tambah">+</button>`});
+  bar();
+}
+function bar(){
+  document.querySelectorAll('.cartbar,.cnt-top').forEach(x=>x.remove());
+  const n=jumlah(); document.body.classList.toggle('adabar',!!n&&location.hash!=='#checkout');
+  document.querySelectorAll('.ikonbtn.krj').forEach(b=>{b.innerHTML='🛒'+(n?`<span class="cnt-top">${n}</span>`:'')});
+  if(!n||location.hash==='#checkout') return;
+  const b=document.createElement('a'); b.className='cartbar'; b.href='#checkout';
+  b.innerHTML=`<span class="ik">🛒<span class="cnt">${n}</span></span><span class="t"><b class="total">${rp(subtotal())}</b><small>${esc(TOKO[S.cart.t][0])}</small></span><b>Checkout ›</b>`;
+  document.body.appendChild(b);
 }
 
-const KAT={makanan:['Makanan','🍛'],minuman:['Minuman','🥤'],jajanan:['Kue & Jajanan','🍩'],sembako:['Sembako','🍚'],segar:['Sayur & Ikan','🐟']};
-const TOKO=[['Dapur Contoh Mandonga','Mandonga','makanan'],['Warung Contoh Kadia','Kadia','sembako'],['Kue Contoh Poasia','Poasia','jajanan'],['Pasar Segar Contoh','Kambu','segar']];
-const P=[[0,'Nasi kuning ikan',15000,'makanan','🍛'],[0,'Sinonggi ikan kuah kuning',25000,'makanan','🍲'],[0,'Ayam geprek',18000,'makanan','🍗'],[0,'Es teh manis',5000,'minuman','🧋'],[1,'Beras 5 kg',75000,'sembako','🍚'],[1,'Telur 1 rak',58000,'sembako','🥚'],[1,'Minyak goreng 1 L',20000,'sembako','🛢️'],[2,'Bagea sagu',20000,'jajanan','🍪'],[2,'Donat isi 6',30000,'jajanan','🍩'],[2,'Pisang ijo',12000,'jajanan','🍌'],[3,'Ikan segar 1 kg',40000,'segar','🐟'],[3,'Sayur campur',10000,'segar','🥬']];
-const ST=['Menunggu toko','Sedang disiapkan','Sedang diantar','Selesai'], ONGKIR=5000;
-const load=()=>{try{return JSON.parse(localStorage.getItem('pkdemo'))}catch(e){return null}};
-let S=load()||{cart:{},orders:[]}, kat='', cari='';
-const save=()=>{try{localStorage.setItem('pkdemo',JSON.stringify(S))}catch(e){}};
-const rp=n=>'Rp'+n.toLocaleString('id-ID'), $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const card=i=>{const p=P[i];return `<div class="card prod"><div class="pic ph">${p[4]}</div><div class="body"><strong>${p[1]}</strong><a class="muted" href="#toko-${p[0]}">${TOKO[p[0]][0]}</a><div class="row"><b class="price">${rp(p[2])}</b><button class="add" onclick="add(${i})" aria-label="Tambah ${p[1]}">+</button></div></div></div>`};
-const list=ids=>ids.length?`<div class="grid">${ids.map(card).join('')}</div>`:'<div class="empty">🔍<p>Belum ada produk.</p></div>';
-function hasil(){const q=cari.toLowerCase();$('#hasil').innerHTML=list(P.map((p,i)=>i).filter(i=>(!kat||P[i][3]===kat)&&(P[i][1]+TOKO[P[i][0]][0]).toLowerCase().includes(q)))}
-function add(i){const k=Object.keys(S.cart);if(k.length&&P[k[0]][0]!==P[i][0]){if(!confirm('Satu pesanan hanya untuk satu toko. Ganti isi keranjang?'))return;S.cart={}}S.cart[i]=(S.cart[i]||0)+1;save();badge()}
-function qty(i,d){S.cart[i]+=d;if(S.cart[i]<1)delete S.cart[i];save();render()}
-function badge(){const n=Object.values(S.cart).reduce((a,b)=>a+b,0);$('#n').hidden=!n;$('#n').textContent=n}
-function setKat(k){kat=k;render()}
-function pesan(ev){ev.preventDefault();const f=ev.target,items=Object.entries(S.cart).map(([i,q])=>[+i,q]);S.orders.unshift({items,toko:P[items[0][0]][0],nama:f.nama.value,alamat:f.alamat.value,lat:f.lat.value,lng:f.lng.value,bayar:f.metode.value,st:0,total:items.reduce((a,[i,q])=>a+P[i][2]*q,ONGKIR)});S.cart={};save();location.hash='pesanan'}
-function maju(i){S.orders[i].st++;save();render()}
-function reset(){S={cart:{},orders:[]};save();render()}
-const isi=o=>o.items.map(([i,q])=>`<div>${q}× ${P[i][1]}</div>`).join('');
-function render(){const h=location.hash.slice(1);let x='';
- if(h==='keranjang'){const c=Object.entries(S.cart);let sub=0;
-  x=c.length?`<h2>Keranjang</h2><p class="muted">${TOKO[P[c[0][0]][0]][0]}</p>`+c.map(([i,q])=>{sub+=P[i][2]*q;return `<div class="card line"><div><strong>${P[i][1]}</strong><b class="price">${rp(P[i][2]*q)}</b></div><div class="qty"><button onclick="qty(${i},-1)">−</button><span>${q}</span><button onclick="qty(${i},1)">+</button></div></div>`}).join('')+`<form class="card form" onsubmit="pesan(event)"><h3>Antar ke mana?</h3><p class="muted">Ini demo, isi dengan data karangan saja.</p><label>Nama<input name="nama" required></label><label>Alamat<textarea name="alamat" required></textarea></label><div class="petabox" data-wajib="1"><b>Titik lokasi</b><button type="button" class="btn alt full gps">📍 Lokasi saya sekarang</button><div class="peta"></div><p class="muted petainfo">Atau ketuk peta untuk menaruh titik.</p><input type="hidden" name="lat"><input type="hidden" name="lng"></div><h3>Pembayaran</h3><label class="radio"><input type="radio" name="metode" value="Bayar di tempat (COD)" checked> Bayar di tempat (COD)</label><label class="radio"><input type="radio" name="metode" value="Transfer / QRIS"> Transfer / QRIS</label><div class="sum"><span>Subtotal</span><span>${rp(sub)}</span><span>Ongkir</span><span>${rp(ONGKIR)}</span><b>Total</b><b>${rp(sub+ONGKIR)}</b></div><button class="btn full">Pesan (simulasi)</button></form>`:'<div class="empty">🛒<p>Keranjang masih kosong.</p><a class="btn" href="#">Cari jajanan</a></div>'}
- else if(h==='pesanan'){x='<h2>Pesanan saya</h2>'+(S.orders.map(o=>`<div class="card form"><div class="row"><strong>${TOKO[o.toko][0]}</strong><span class="tag">${ST[o.st]}</span></div>${isi(o)}<div class="row"><b>${rp(o.total)}</b><span class="muted">${esc(o.bayar)}</span></div><ol class="steps">${ST.map((s,n)=>`<li class="${n<=o.st?'done':''}">${s}</li>`).join('')}</ol></div>`).join('')||'<div class="empty">🧾<p>Belum ada pesanan.</p></div>')}
- else if(h==='jualan'){x='<h2>Tampilan penjual</h2><p class="muted">Coba buat pesanan dulu, lalu proses di sini.</p>'+(S.orders.map((o,i)=>`<div class="card form"><div class="row"><strong>${esc(o.nama)}</strong><span class="tag">${ST[o.st]}</span></div><p class="muted">${esc(o.alamat)}</p>${o.lat?`<a class="btn alt full" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${+o.lat},${+o.lng}">🗺️ Arah ke pembeli (Google Maps)</a>`:''}${isi(o)}<b>${rp(o.total)}</b>${o.st<3?`<button class="btn full" onclick="maju(${i})">${['Terima','Antar','Selesai'][o.st]}</button>`:''}</div>`).join('')||'<div class="empty">🏪<p>Belum ada pesanan masuk.</p></div>')+'<button class="btn alt full" onclick="reset()">Ulangi demo</button>'}
- else if(h.startsWith('toko-')&&TOKO[h.slice(5)]){const t=+h.slice(5);x=`<h2>${TOKO[t][0]}</h2><p class="muted">📍 ${TOKO[t][1]} · Ongkir ${rp(ONGKIR)}</p>`+list(P.map((p,i)=>i).filter(i=>P[i][0]===t))}
- else{x=`<section class="hero"><h1>Lapar atau stok habis?</h1><p>Belanja dari penjual Kota Kendari</p><form onsubmit="return false"><input id="q" placeholder="🔍 Cari sinonggi, beras…"></form></section><div class="cats">${Object.entries({'':['Semua','✨'],...KAT}).map(([k,v])=>`<a class="${k===kat?'on':''}" onclick="setKat('${k}')"><i>${v[1]}</i>${v[0]}</a>`).join('')}</div><h3>Toko di sekitarmu</h3><div class="scroll">${TOKO.map((t,i)=>`<a class="card shop" href="#toko-${i}"><div class="pic ph">${KAT[t[2]][1]}</div><strong>${t[0]}</strong><span class="muted">${t[1]}</span></a>`).join('')}</div><h3>Pilihan untukmu</h3><div id="hasil"></div>`}
- $('#m').innerHTML=x;
- if($('#q')){$('#q').value=cari;$('#q').oninput=e=>{cari=e.target.value;hasil()};hasil()}
- $('#nav').innerHTML=[['','🏠','Beranda'],['pesanan','🧾','Pesanan'],['jualan','🏪','Jualan']].map(([k,i,t])=>`<a class="${h===k?'on':''}" href="#${k}"><i>${i}</i>${t}</a>`).join('');badge();initPeta()}
-onhashchange=()=>{render();scrollTo(0,0)};render();
-</script></body></html>
+/* ---------- potongan tampilan ---------- */
+const step=i=>`<span data-step="${i}"></span>`;
+const pc=i=>{const p=P[i];return `<div class="pc" onclick="lihat(${i})"><div class="foto">${p[5]}${p[3]?`<span class="disk">-${disk(p)}%</span>`:''}</div><div class="isi"><div class="nm">${esc(p[1])}</div><div><span class="harga">${rp(p[2])}</span>${p[3]?`<span class="coret">${rp(p[3])}</span>`:''}</div><div class="meta"><span class="bintang">★ ${TOKO[p[0]][5]}</span>· ${rb(p[6])} terjual</div><div class="meta">📍 ${esc(TOKO[p[0]][2])}</div></div><span class="add-w" style="position:absolute;right:8px;bottom:8px">${step(i)}</span></div>`};
+const pcFlash=i=>{const p=P[i],sisa=Math.max(8,100-(p[6]%90));return `<div class="pc" onclick="lihat(${i})"><div class="foto">${p[5]}<span class="disk">-${disk(p)}%</span></div><div class="isi"><span class="harga">${rp(p[2])}</span><span class="coret" style="margin:0">${rp(p[3])}</span><div class="bar-mini"><i style="width:${sisa}%"></i></div><div class="meta">${sisa>70?'Segera habis':'Terjual '+sisa+'%'}</div></div></div>`};
+const tc=t=>{const x=TOKO[t];return `<a class="tc" href="#toko-${t}"><div class="foto">${x[8]}</div><div class="isi"><b>${esc(x[0])}</b><span class="muted">${KAT[x[1]][0]} · ${esc(x[2])}</span><div class="info"><span class="bintang">★ ${x[5]}</span><span>(${rb(x[6])})</span><span>· ${kmT(t)}</span><span>· ${eta(t)}</span></div><div><span class="badge">🛵 Ongkir ${rp(x[7])}</span> ${P.some(p=>p[0]===t&&p[3])?'<span class="badge hijau">🏷️ Ada promo</span>':''}</div></div></a>`};
+const antarTeks=()=>{const a=A.aktif();return a?(a.label&&a.label!=='Lainnya'?a.label+' · ':'')+a.nama:'Pilih alamat pengantaran'};
+function pilihAlamat(){A.buka({awal:A.aktif(),selesai:()=>render()})}
+function lihat(i){
+  const p=P[i],l=document.createElement('div'); l.className='lapis'; let q=1;
+  l.innerHTML=`<div class="sheet"><div class="foto">${p[5]}<button class="x" aria-label="Tutup">✕</button></div><div class="isi"><h2>${esc(p[1])}</h2><div><span class="harga" style="font-size:1.2rem">${rp(p[2])}</span>${p[3]?`<span class="coret">${rp(p[3])}</span> <span class="badge">-${disk(p)}%</span>`:''}</div><div class="meta" style="margin:6px 0 10px"><span class="bintang">★ ${TOKO[p[0]][5]}</span>· ${rb(p[6])} terjual · <a href="#toko-${p[0]}" style="color:var(--o);font-weight:700">${esc(TOKO[p[0]][0])}</a></div><p class="muted">${esc(p[7])}</p></div><div class="aksi"><span class="stepper"><button class="m">−</button><b>1</b><button class="p">+</button></span><button class="btn ok">Tambah · ${rp(p[2])}</button></div></div>`;
+  document.body.appendChild(l);
+  const upd=()=>{l.querySelector('.stepper b').textContent=q;l.querySelector('.ok').textContent='Tambah · '+rp(p[2]*q)};
+  l.querySelector('.m').onclick=()=>{if(q>1){q--;upd()}}; l.querySelector('.p').onclick=()=>{q++;upd()};
+  l.querySelector('.x').onclick=()=>l.remove(); l.onclick=e=>{if(e.target===l)l.remove()};
+  l.querySelector('a').onclick=()=>l.remove();
+  l.querySelector('.ok').onclick=()=>{l.remove();tambah(i,q)};
+}
+function hitung(){
+  const el=$('.cd'); if(!el) return; const n=new Date(),a=new Date(n);a.setHours(24,0,0,0);let s=Math.floor((a-n)/1000);
+  el.innerHTML=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>`<b>${String(x).padStart(2,'0')}</b>`).join(':');
+}
+setInterval(hitung,1000);
+let geserBanner=null;
+function banner(){
+  clearInterval(geserBanner); const b=$('.banner'); if(!b) return; const dots=document.querySelectorAll('.titik i');
+  b.onscroll=()=>{const k=Math.round(b.scrollLeft/(b.children[0].offsetWidth+10));dots.forEach((d,j)=>d.classList.toggle('on',j===k))};
+  geserBanner=setInterval(()=>{if(!b.isConnected)return clearInterval(geserBanner);const w=b.children[0].offsetWidth+10,k=Math.round(b.scrollLeft/w);b.scrollTo({left:(k+1)%b.children.length*w,behavior:'smooth'})},4500);
+}
+
+/* ---------- halaman ---------- */
+let cariQ='',cariKat='',cariUrut='relevan',cariTab='produk';
+const NAV=[['','🏠','Beranda'],['cari','🔍','Cari'],['pesanan','🧾','Pesanan'],['jualan','🏪','Jualan']];
+function nav(h){return `<nav class="nav">${NAV.map(([k,i,t])=>`<a class="${(h.split('-')[0]===k||(k==='pesanan'&&h.startsWith('status')))?'on':''}" href="#${k}"><i>${i}</i>${t}</a>`).join('')}</nav>`}
+const kepala=(judul,balik='#')=>`<div class="kepala"><a class="balik" href="${balik}" onclick="if(history.length>1){history.back();return false}">←</a><b>${judul}</b><a class="ikonbtn krj" href="#checkout">🛒</a></div>`;
+
+function beranda(){
+  const urut=TOKO.map((t,i)=>i).sort((a,b)=>km(a)-km(b));
+  return `<div class="demo">VERSI DEMO · toko contoh, pesanan tidak benar-benar dikirim</div>
+  <div class="top"><div class="top-row"><button class="antar" onclick="pilihAlamat()"><i>📍</i><span><small>Antar ke</small><b>${esc(antarTeks())} ▾</b></span></button><a class="ikonbtn krj" href="#checkout">🛒</a></div>
+  <div class="halo">Mau pesan apa hari ini?</div>
+  <form class="cari-bar" onsubmit="event.preventDefault();cariQ=this.q.value;location.hash='cari'"><span>🔍</span><input name="q" placeholder="Cari sinonggi, beras, kopi…" enterkeyhint="search"></form></div>
+  <main>
+  <div class="banner"><div class="slide s1"><div><b>Kuliner khas Kendari</b><small>Sinonggi, bagea, nasi kuning</small><span class="pill">Pesan sekarang</span></div><span class="em">🍲</span></div>
+  <div class="slide s2"><div><b>Sembako antar ke rumah</b><small>Dari warung dekat rumahmu</small><span class="pill">Belanja</span></div><span class="em">🛒</span></div>
+  <div class="slide s3" onclick="location.hash='jualan'"><div><b>Punya usaha?</b><small>Buka toko online gratis</small><span class="pill">Daftar jadi penjual</span></div><span class="em">🏪</span></div></div>
+  <div class="titik"><i class="on"></i><i></i><i></i></div>
+  <div class="kat">${Object.entries(KAT).map(([k,v])=>`<a onclick="cariKat='${k}';cariQ='';location.hash='cari'"><i>${v[1]}</i>${v[0]}</a>`).join('')}</div>
+  <section class="sec flashbox"><div class="sec-h"><span class="fl">⚡ Promo Kilat <span class="cd"></span></span><a onclick="cariKat='promo';location.hash='cari'">Lihat semua ›</a></div><div class="gulir">${P.map((p,i)=>i).filter(i=>P[i][3]).map(pcFlash).join('')}</div></section>
+  <section class="sec"><div class="sec-h"><h3>Toko terdekat</h3><a onclick="cariTab='toko';cariUrut='terdekat';location.hash='cari'">Lihat semua ›</a></div>${urut.slice(0,3).map(tc).join('')}</section>
+  <section class="sec"><div class="sec-h"><h3>Paling laris di Kendari</h3></div><div class="grid">${P.map((p,i)=>i).sort((a,b)=>P[b][6]-P[a][6]).map(pc).join('')}</div></section>
+  </main>`;
+}
+function halCari(){
+  const q=cariQ.toLowerCase();
+  let ids=P.map((p,i)=>i).filter(i=>(!cariKat||(cariKat==='promo'?P[i][3]:P[i][4]===cariKat||TOKO[P[i][0]][1]===cariKat))&&(P[i][1]+' '+TOKO[P[i][0]][0]).toLowerCase().includes(q));
+  const f={terdekat:(a,b)=>km(P[a][0])-km(P[b][0]),terlaris:(a,b)=>P[b][6]-P[a][6],termurah:(a,b)=>P[a][2]-P[b][2],rating:(a,b)=>TOKO[P[b][0]][5]-TOKO[P[a][0]][5]}[cariUrut];
+  if(f) ids.sort(f);
+  let tk=TOKO.map((t,i)=>i).filter(t=>(!cariKat||cariKat==='promo'||TOKO[t][1]===cariKat||P.some(p=>p[0]===t&&p[4]===cariKat))&&(TOKO[t][0].toLowerCase().includes(q)||P.some(p=>p[0]===t&&p[1].toLowerCase().includes(q))));
+  tk.sort(cariUrut==='rating'?(a,b)=>TOKO[b][5]-TOKO[a][5]:(a,b)=>km(a)-km(b));
+  const chip=(v,t,cur,fn)=>`<button class="${cur===v?'on':''}" onclick="${fn}='${v}';render()">${t}</button>`;
+  return `<div class="kepala"><form class="cari-bar" style="flex:1;margin:0;box-shadow:none;background:#f5f0ec" onsubmit="event.preventDefault();cariQ=this.q.value;render()"><span>🔍</span><input name="q" value="${esc(cariQ)}" placeholder="Cari produk atau toko" enterkeyhint="search"></form><a class="ikonbtn krj" href="#checkout">🛒</a></div>
+  <main><div class="tabs">${['produk','toko'].map(t=>`<a class="${cariTab===t?'on':''}" onclick="cariTab='${t}';render()">${t==='produk'?'Produk':'Toko'}</a>`).join('')}</div>
+  <div class="chips">${chip('','Semua',cariKat,'cariKat')}${Object.entries(KAT).map(([k,v])=>chip(k,v[1]+' '+v[0],cariKat,'cariKat')).join('')}</div>
+  <div class="chips">${[['relevan','Relevan'],['terdekat','📍 Terdekat'],['terlaris','🔥 Terlaris'],['rating','★ Rating']].concat(cariTab==='produk'?[['termurah','💸 Termurah']]:[]).map(([v,t])=>chip(v,t,cariUrut,'cariUrut')).join('')}</div>
+  ${cariTab==='produk'?(ids.length?`<div class="grid">${ids.map(pc).join('')}</div>`:kosong('🔍','Produk tidak ditemukan.')):(tk.length?tk.map(tc).join(''):kosong('🏪','Toko tidak ditemukan.'))}</main>`;
+}
+const kosong=(e,t,aksi='')=>`<div class="empty"><div class="em">${e}</div><p>${t}</p>${aksi}</div>`;
+function halToko(t){
+  const x=TOKO[t], ids=P.map((p,i)=>i).filter(i=>P[i][0]===t), grup={};
+  ids.forEach(i=>(grup[P[i][4]]=grup[P[i][4]]||[]).push(i));
+  const laris=[...ids].sort((a,b)=>P[b][6]-P[a][6]).slice(0,2);
+  const mi=i=>{const p=P[i];return `<div class="mi" onclick="lihat(${i})"><div class="isi"><b>${esc(p[1])}</b><span class="desc">${esc(p[7])}</span><span class="meta">${rb(p[6])} terjual</span><div class="bawah"><span><span class="harga">${rp(p[2])}</span>${p[3]?`<span class="coret">${rp(p[3])}</span>`:''}</span>${step(i)}</div></div><div class="foto">${p[5]}${p[3]?`<span class="disk">-${disk(p)}%</span>`:''}</div></div>`};
+  return `<div class="cover">${x[8]}<a class="ikonbtn kiri" href="#" onclick="if(history.length>1){history.back();return false}">←</a><a class="ikonbtn kanan krj" href="#checkout">🛒</a></div>
+  <div class="tinfo"><span class="badge hijau">🟢 Buka · ${x[9]}</span><h1 style="margin-top:6px">${esc(x[0])}</h1><p class="muted">${KAT[x[1]][0]} · ${esc(x[2])}, Kendari</p>
+  <div class="tstat"><div><b class="bintang">★ ${x[5]}</b><small>${rb(x[6])} ulasan</small></div><div><b>${kmT(t)}</b><small>${eta(t)}</small></div><div><b>${rp(x[7])}</b><small>Ongkir</small></div></div>
+  <a class="btn alt full kecil" target="_blank" rel="noopener" href="${A.gmaps(titikT(t))}">🗺️ Lihat lokasi toko di Google Maps</a></div>
+  <div class="mtabs"><a class="on" href="#toko-${t}" onclick="event.preventDefault();document.getElementById('g-laris').scrollIntoView({behavior:'smooth'})">🔥 Terlaris</a>${Object.keys(grup).map(k=>`<a href="#toko-${t}" onclick="event.preventDefault();document.getElementById('g-${k}').scrollIntoView({behavior:'smooth'})">${KAT[k][0]}</a>`).join('')}</div>
+  <main class="menu"><h3 id="g-laris">🔥 Terlaris</h3>${laris.map(mi).join('')}${Object.entries(grup).map(([k,l])=>`<h3 id="g-${k}">${KAT[k][0]}</h3>${l.map(mi).join('')}`).join('')}</main>`;
+}
+function halCheckout(){
+  const c=Object.entries(S.cart.i); if(!c.length) return kepala('Keranjang')+'<main>'+kosong('🛒','Keranjang masih kosong.','<a class="btn" href="#">Mulai belanja</a>')+'</main>';
+  const t=S.cart.t,x=TOKO[t],a=A.aktif(),sub=subtotal();
+  return kepala('Checkout')+`<main>
+  <div class="blok"><h3>📍 Alamat pengantaran</h3><div class="addr ${a?'':'kosong'}" id="addr" onclick="A.buka({awal:A.aktif(),selesai:()=>render()})"><span class="pinbulat">${a?({Rumah:'🏠',Kantor:'🏢'}[a.label]||'📍'):'❔'}</span><span class="t">${a?`<b>${esc(a.label&&a.label!=='Lainnya'?a.label:a.nama)}</b><span class="muted">${esc([a.label&&a.label!=='Lainnya'?a.nama:'',a.alamat].filter(Boolean).join(', '))}</span>${a.detail?`<span class="muted" style="display:block">📝 ${esc(a.detail)}</span>`:''}`:'<b>Mau diantar ke mana?</b><span class="muted">Ketik nama jalan atau tempat, lalu pilih</span>'}</span><span class="ubah">${a?'Ubah':'Pilih'}</span></div></div>
+  <div class="blok"><div class="row"><h3 style="margin:0">${x[8]} ${esc(x[0])}</h3></div><p class="muted" style="margin:2px 0 6px">🛵 ${kmT(t)} · tiba ±${eta(t)}</p>
+  ${c.map(([i,q])=>`<div class="item"><span class="ft">${P[i][5]}</span><span class="t"><b>${esc(P[i][1])}</b><span class="harga">${rp(P[i][2]*q)}</span></span><span class="stepper"><button onclick="ubah(${i},-1)">−</button><b>${q}</b><button onclick="ubah(${i},1)">+</button></span></div>`).join('')}
+  <a class="btn abu full kecil" href="#toko-${t}">+ Tambah menu lain</a></div>
+  <form id="fco" class="blok form" onsubmit="pesan(event)"><h3>👤 Penerima</h3><label>Nama<input name="nama" required maxlength="60" value="${esc(S.nama)}" placeholder="Nama karangan saja (demo)"></label><label>Catatan untuk toko <small>(opsional)</small><input name="catatan" placeholder="Misal: tidak pedas"></label>
+  <h3 style="margin-top:6px">💳 Pembayaran</h3><label class="pilihan"><input type="radio" name="metode" value="Bayar di tempat (COD)" checked><span>💵 Bayar di tempat (COD)<small>Bayar tunai ke kurir</small></span></label><label class="pilihan"><input type="radio" name="metode" value="Transfer / QRIS"><span>📱 Transfer / QRIS<small>Unggah bukti setelah pesan</small></span></label></form>
+  <div class="blok sum"><h3>🧾 Ringkasan</h3><div class="row"><span>Subtotal (${jumlah()} item)</span><span>${rp(sub)}</span></div><div class="row"><span>Ongkir</span><span>${rp(x[7])}</span></div><div class="row tot"><b>Total</b><b>${rp(sub+x[7])}</b></div></div>
+  </main><div class="bayarbar"><span class="t"><small>Total pembayaran</small><b>${rp(sub+x[7])}</b></span><button class="btn" form="fco">Pesan sekarang</button></div>`;
+}
+function pesan(ev){
+  ev.preventDefault(); const f=ev.target,a=A.aktif();
+  if(!a){const e=$('#addr');e.classList.add('galat');e.scrollIntoView({block:'center'});toast('Pilih alamat pengantaran dulu');return}
+  const t=S.cart.t,items=Object.entries(S.cart.i).map(([i,q])=>[+i,q]);
+  S.nama=f.nama.value;
+  S.orders.unshift({items,toko:t,nama:f.nama.value,catatan:f.catatan.value,alamat:a,bayar:f.metode.value,st:0,waktu:[Date.now()],total:items.reduce((s,[i,q])=>s+P[i][2]*q,TOKO[t][7])});
+  S.cart={t:null,i:{}}; save(); location.hash='status-0';
+}
+const jam=ms=>ms?new Date(ms).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'';
+const isi=o=>o.items.map(([i,q])=>`<div class="row" style="font-size:.9rem;padding:2px 0"><span>${q}× ${esc(P[i][1])}</span><span>${rp(P[i][2]*q)}</span></div>`).join('');
+const alamatTeks=a=>[a.nama,a.alamat,a.detail].filter(Boolean).join(', ');
+function halPesanan(){
+  const tab=sessionStorage.getItem('tabp')||'jalan', l=S.orders.map((o,i)=>[o,i]).filter(([o])=>tab==='jalan'?o.st<3:o.st>=3);
+  return `<div class="kepala"><b>Pesanan saya</b><a class="ikonbtn krj" href="#checkout">🛒</a></div><main><div class="tabs"><a class="${tab==='jalan'?'on':''}" onclick="sessionStorage.setItem('tabp','jalan');render()">Berlangsung</a><a class="${tab!=='jalan'?'on':''}" onclick="sessionStorage.setItem('tabp','selesai');render()">Selesai</a></div>
+  ${l.map(([o,i])=>`<a class="blok" style="display:block" href="#status-${i}"><div class="row"><b>${TOKO[o.toko][8]} ${esc(TOKO[o.toko][0])}</b><span class="tag ${o.st>=3?'hijau':''}">${ST[o.st]}</span></div><p class="muted">${o.items.reduce((a,b)=>a+b[1],0)} item · ${jam(o.waktu[0])}</p><div class="row"><b class="harga">${rp(o.total)}</b><span style="color:var(--o);font-weight:700;font-size:.85rem">${o.st>=3?(o.rating?'★'.repeat(o.rating):'Beri nilai ›'):'Lacak ›'}</span></div></a>`).join('')||kosong('🧾',tab==='jalan'?'Tidak ada pesanan berlangsung.':'Belum ada pesanan selesai.','<a class="btn" href="#">Mulai belanja</a>')}</main>`;
+}
+function halStatus(i){
+  const o=S.orders[i]; if(!o) return kepala('Pesanan','#pesanan')+'<main>'+kosong('🧾','Pesanan tidak ditemukan.')+'</main>';
+  const x=TOKO[o.toko];
+  return kepala('Status pesanan','#pesanan')+`<main><div class="stat-h ${o.st>=3?'selesai':''}"><span class="em">${STE[o.st]}</span><span><b>${ST[o.st]}</b><small>${o.st<3?'Perkiraan tiba '+eta(o.toko):'Terima kasih sudah memesan'}</small></span></div>
+  <div class="blok"><ol class="tl">${ST.map((s,n)=>`<li class="${n<=o.st?'done':''}">${s}<span class="muted" style="float:right;font-weight:400">${jam(o.waktu[n])}</span></li>`).join('')}</ol>
+  ${o.st<3?'<p class="muted">Demo: proses pesanan ini di menu <a href="#jualan" style="color:var(--o);font-weight:700">Jualan</a> untuk melihat statusnya bergerak.</p>':''}</div>
+  ${o.st>=3?`<div class="blok" style="text-align:center"><h3 style="justify-content:center">${o.rating?'Terima kasih atas nilaimu':'Bagaimana pesananmu?'}</h3><div class="bintang-input">${[1,2,3,4,5].map(n=>`<label class="${n<=(o.rating||0)?'on':''}" onclick="S.orders[${i}].rating=${n};save();render()">⭐</label>`).join('')}</div></div>`:''}
+  <div class="blok"><div class="row"><b>${x[8]} ${esc(x[0])}</b><a class="btn alt kecil" href="https://wa.me/?text=${encodeURIComponent('Halo, saya mau tanya pesanan saya (demo)')}" target="_blank" rel="noopener">💬 Chat</a></div><div style="margin:10px 0">${isi(o)}</div><div class="row"><span class="muted">Ongkir</span><span>${rp(x[7])}</span></div><div class="row tot" style="margin-top:6px"><b>Total</b><b>${rp(o.total)}</b></div><p class="muted" style="margin-top:6px">${esc(o.bayar)}</p></div>
+  <div class="blok"><h3>📍 Diantar ke</h3><p>${esc(alamatTeks(o.alamat))}</p><a class="btn abu full kecil" target="_blank" rel="noopener" href="${A.gmaps(o.alamat)}">Lihat titik di Google Maps</a></div></main>`;
+}
+function maju(i){S.orders[i].st++;S.orders[i].waktu[S.orders[i].st]=Date.now();save();render()}
+function reset(){S={cart:{t:null,i:{}},orders:[],nama:''};save();render()}
+function halJualan(){
+  const o=S.orders, k=[o.filter(x=>x.st===0).length,o.filter(x=>x.st>0&&x.st<3).length,o.filter(x=>x.st>=3).length];
+  return `<div class="kepala"><b>Tampilan penjual (demo)</b></div><main><div class="heroj"><h1>Jualan di PasarKendari</h1><ul><li>Buka toko online gratis, terima pesanan dari HP</li><li>Pembeli memilih titik di peta, kurir tinggal ikut Google Maps</li></ul></div>
+  <div class="kpi"><div><b>${k[0]}</b><small>Pesanan baru</small></div><div><b>${k[1]}</b><small>Diproses</small></div><div><b>${k[2]}</b><small>Selesai</small></div></div>
+  ${o.map((x,i)=>{const g=A.gmaps(x.alamat);return `<div class="blok"><div class="row"><b>${esc(x.nama)}</b><span class="tag ${x.st>=3?'hijau':x.st===0?'merah':''}">${ST[x.st]}</span></div><p class="muted">${esc(TOKO[x.toko][0])} · ${jam(x.waktu[0])}</p><p style="font-size:.88rem;margin:6px 0">📍 ${esc(alamatTeks(x.alamat))}</p>${x.catatan?`<p style="font-size:.88rem">📝 ${esc(x.catatan)}</p>`:''}<div style="margin:8px 0">${isi(x)}</div><div class="row"><b>${rp(x.total)}</b><span class="muted">${esc(x.bayar)}</span></div>
+  <div class="acts"><a class="btn alt kecil" target="_blank" rel="noopener" href="${g}">🗺️ Arah ke pembeli</a><a class="btn alt kecil" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Antar pesanan (demo)\n'+x.nama+'\n'+alamatTeks(x.alamat)+'\nTagih: '+rp(x.total)+'\n'+g)}">🛵 Kirim ke kurir</a>${x.st<3?`<button class="btn kecil ${x.st===2?'hijau':''}" onclick="maju(${i})">${['Terima pesanan','Antar sekarang','Tandai selesai'][x.st]}</button>`:''}</div></div>`}).join('')||kosong('🏪','Belum ada pesanan masuk. Coba pesan dulu dari Beranda.','<a class="btn" href="#">Ke Beranda</a>')}
+  <button class="btn abu full" onclick="reset()">Ulangi demo</button></main>`;
+}
+function render(){
+  const h=location.hash.slice(1); let x;
+  if(h==='cari') x=halCari();
+  else if(h.startsWith('toko-')&&TOKO[+h.slice(5)]) x=halToko(+h.slice(5));
+  else if(h==='checkout') x=halCheckout();
+  else if(h==='pesanan') x=halPesanan();
+  else if(h.startsWith('status-')) x=halStatus(+h.slice(7));
+  else if(h==='jualan') x=halJualan();
+  else x=beranda();
+  document.body.classList.toggle('checkout',h==='checkout');
+  $('#app').innerHTML=x+(h==='checkout'?'':nav(h)); pasang(); hitung(); banner();
+}
+onhashchange=()=>{render();scrollTo(0,0)};
+document.addEventListener('pk:alamat',()=>{});
+render();
+</script>
+</body></html>
