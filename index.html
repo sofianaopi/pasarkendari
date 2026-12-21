@@ -248,6 +248,31 @@ body.checkout{padding-bottom:90px}body.checkout .nav{display:none}
 .al-chip{display:flex;gap:8px;margin-top:10px}.al-chip button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px;font-size:.82rem;font-weight:600}
 .al-chip button.on{border-color:var(--o);color:var(--o);background:var(--o-soft)}
 .leaflet-control-attribution{font-size:9px!important}
+
+/* pembayaran ke penjual */
+.nominal{display:flex;align-items:center;gap:10px;background:var(--o-soft);border-radius:12px;padding:12px;margin:10px 0}
+.nominal small{display:block;color:var(--mut);font-size:.72rem}.nominal b{font-size:1.3rem;color:var(--o);flex:1}
+.akun{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.akun .t{flex:1;min-width:0}.akun small{display:block;color:var(--mut);font-size:.74rem}.akun b{display:block;font-size:1.05rem;letter-spacing:.03em}
+.akun-isi{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.akun-isi select{grid-column:1/-1}
+/* penjual: alur pesanan & pemberitahuan */
+.alur{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.alur a{background:#fff;border-radius:12px;padding:8px 4px;text-align:center;font-size:.74rem;font-weight:700;color:var(--mut);box-shadow:var(--sh);position:relative;border:1.5px solid transparent}
+.alur a i{display:block;font-style:normal;font-size:1.3rem}
+.alur a.on{border-color:var(--o);color:var(--o);background:var(--o-soft)}
+.alur a span,.nav .nb,.nbi{position:absolute;top:-6px;right:4px;background:#e5484d;color:#fff;border-radius:99px;font-size:.66rem;min-width:18px;height:18px;padding:0 5px;display:grid;place-items:center;font-weight:800}
+.nav .nb{top:-2px;right:calc(50% - 22px)}.nbi{position:static;display:inline-grid;vertical-align:1px}
+.nav .nb[hidden],.lonceng span[hidden]{display:none}
+.lonceng{background:var(--o-soft)!important}.lonceng span{background:#e5484d!important;color:#fff!important}
+.lonceng.goyang{animation:goyang .5s 3}@keyframes goyang{25%{transform:rotate(-15deg)}75%{transform:rotate(15deg)}}
+.serah{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}.serah label{display:block;font-size:.84rem}.serah select{margin-top:5px}
+.notif{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:.88rem}
+.notif.baru{background:#fff7f2;box-shadow:inset 3px 0 0 var(--o)}
+.notif .t{flex:1}.notif small{display:block;color:var(--mut);font-size:.72rem;margin-top:2px}
+.notif .plus{color:var(--g);white-space:nowrap}
+.cek-uang{box-shadow:inset 0 0 0 1.5px #2f5fd0,var(--sh)}
+.tabs a{position:relative;white-space:nowrap;font-size:.8rem}
 </style></head><body><div id="app"></div>
 <script>
 /* Isi gmapsKey dengan API key Google Maps (Maps JavaScript API + Places API (New) + Geocoding API) untuk memakai saran tempat Google. Kosongkan untuk OpenStreetMap gratis. */
@@ -475,7 +500,17 @@ const ST=['Menunggu toko','Pesanan disiapkan','Sedang diantar','Pesanan selesai'
 const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
 const rb=n=>n>=1000?(n/1000).toLocaleString('id-ID',{maximumFractionDigits:1})+'rb':n;
 const load=()=>{try{return JSON.parse(localStorage.getItem('pkdemo2'))}catch(e){return null}};
+const ATUR0={akun:[{jenis:'BRI',nomor:'0000-01-000000-50-0',atas:'CONTOH PENJUAL'},{jenis:'DANA',nomor:'080000000000',atas:'Contoh Penjual'}],qris:'',kurir:[{nama:'Pak Andi (contoh)',wa:''},{nama:'Kak Rina (contoh)',wa:''}],siap:15};
 let S=load()||{cart:{t:null,i:{}},orders:[],nama:''};
+S.notif=S.notif||[]; S.atur=S.atur||JSON.parse(JSON.stringify(ATUR0));
+const BAYAR={cod:'Bayar di tempat (COD)',transfer:'Transfer bank / e-wallet',qris:'QRIS'};
+/* gambar QRIS contoh (bukan QRIS sungguhan) */
+const qrisContoh=(()=>{let r=7,c='';for(let y=0;y<25;y++)for(let x=0;x<25;x++){r=(r*9301+49297)%233280;const sudut=(x<7&&y<7)||(x>17&&y<7)||(x<7&&y>17);const isi=sudut?((x%6===0||y%6===0||(x>1&&x<5&&y>1&&y<5)||(x>19&&x<23&&y>1&&y<5)||(x>1&&x<5&&y>19&&y<23))&&!(x>17&&(x===18))&&!(y>17&&y===18)):r/233280<.5;if(isi)c+=`<rect x="${20+x*10}" y="${20+y*10}" width="10" height="10"/>`}
+  return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 330"><rect width="290" height="330" fill="#fff"/><g fill="#111">${c}</g><text x="145" y="310" font-family="sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#e5484d">CONTOH QRIS · DEMO</text></svg>`)})();
+const qrisToko=()=>S.atur.qris||qrisContoh;
+const notif=(jenis,teks,jumlah=0,o=null)=>{S.notif.unshift({jenis,teks,jumlah,o,waktu:Date.now(),baca:0})};
+const salin=(t,l='Salin')=>`<button type="button" class="btn alt kecil" onclick="salinTeks('${esc(String(t))}')">📋 ${l}</button>`;
+async function salinTeks(t){try{await navigator.clipboard.writeText(t)}catch(e){}toast('Disalin: '+t)}
 const save=()=>{try{localStorage.setItem('pkdemo2',JSON.stringify(S))}catch(e){}};
 const titikT=t=>({lat:TOKO[t][3],lng:TOKO[t][4]});
 const asal=()=>A.aktif()||{lat:-3.99,lng:122.515};
@@ -545,7 +580,7 @@ function banner(){
 /* ---------- halaman ---------- */
 let cariQ='',cariKat='',cariUrut='relevan',cariTab='produk';
 const NAV=[['','🏠','Beranda'],['cari','🔍','Cari'],['pesanan','🧾','Pesanan'],['jualan','🏪','Jualan']];
-function nav(h){return `<nav class="nav">${NAV.map(([k,i,t])=>`<a class="${(h.split('-')[0]===k||(k==='pesanan'&&h.startsWith('status')))?'on':''}" href="#${k}"><i>${i}</i>${t}</a>`).join('')}</nav>`}
+function nav(h){const nb=belumBaca();return `<nav class="nav">${NAV.map(([k,i,t])=>`<a class="${(h.split('-')[0]===k||(k==='pesanan'&&h.startsWith('status')))?'on':''}" href="#${k}"><i>${i}</i>${t}${k==='jualan'&&nb?`<span class="nb">${nb}</span>`:''}</a>`).join('')}</nav>`}
 const kepala=(judul,balik='#')=>`<div class="kepala"><a class="balik" href="${balik}" onclick="if(history.length>1){history.back();return false}">←</a><b>${judul}</b><a class="ikonbtn krj" href="#checkout">🛒</a></div>`;
 
 function beranda(){
@@ -601,7 +636,7 @@ function halCheckout(){
   ${c.map(([i,q])=>`<div class="item"><span class="ft">${P[i][5]}</span><span class="t"><b>${esc(P[i][1])}</b><span class="harga">${rp(P[i][2]*q)}</span></span><span class="stepper"><button onclick="ubah(${i},-1)">−</button><b>${q}</b><button onclick="ubah(${i},1)">+</button></span></div>`).join('')}
   <a class="btn abu full kecil" href="#toko-${t}">+ Tambah menu lain</a></div>
   <form id="fco" class="blok form" onsubmit="pesan(event)"><h3>👤 Penerima</h3><label>Nama<input name="nama" required maxlength="60" value="${esc(S.nama)}" placeholder="Nama karangan saja (demo)"></label><label>Catatan untuk toko <small>(opsional)</small><input name="catatan" placeholder="Misal: tidak pedas"></label>
-  <h3 style="margin-top:6px">💳 Pembayaran</h3><label class="pilihan"><input type="radio" name="metode" value="Bayar di tempat (COD)" checked><span>💵 Bayar di tempat (COD)<small>Bayar tunai ke kurir</small></span></label><label class="pilihan"><input type="radio" name="metode" value="Transfer / QRIS"><span>📱 Transfer / QRIS<small>Unggah bukti setelah pesan</small></span></label></form>
+  <h3 style="margin-top:6px">💳 Pembayaran</h3><label class="pilihan"><input type="radio" name="metode" value="cod" checked><span>💵 Bayar di tempat (COD)<small>Bayar tunai ke kurir</small></span></label><label class="pilihan"><input type="radio" name="metode" value="qris"><span>🔳 QRIS toko<small>Scan dengan m-banking atau e-wallet apa saja</small></span></label>${S.atur.akun.length?`<label class="pilihan"><input type="radio" name="metode" value="transfer"><span>🏦 Transfer bank / e-wallet<small>${esc([...new Set(S.atur.akun.map(a=>a.jenis))].join(' · '))}</small></span></label>`:''}<p class="muted" style="margin-top:4px">🔒 Uang dibayar langsung ke rekening/QRIS milik ${esc(x[0])}, bukan ke PasarKendari.</p></form>
   <div class="blok sum"><h3>🧾 Ringkasan</h3><div class="row"><span>Subtotal (${jumlah()} item)</span><span>${rp(sub)}</span></div><div class="row"><span>Ongkir</span><span>${rp(x[7])}</span></div><div class="row tot"><b>Total</b><b>${rp(sub+x[7])}</b></div></div>
   </main><div class="bayarbar"><span class="t"><small>Total pembayaran</small><b>${rp(sub+x[7])}</b></span><button class="btn" form="fco">Pesan sekarang</button></div>`;
 }
@@ -610,7 +645,8 @@ function pesan(ev){
   if(!a){const e=$('#addr');e.classList.add('galat');e.scrollIntoView({block:'center'});toast('Pilih alamat pengantaran dulu');return}
   const t=S.cart.t,items=Object.entries(S.cart.i).map(([i,q])=>[+i,q]);
   S.nama=f.nama.value;
-  S.orders.unshift({items,toko:t,nama:f.nama.value,catatan:f.catatan.value,alamat:a,bayar:f.metode.value,st:0,waktu:[Date.now()],total:items.reduce((s,[i,q])=>s+P[i][2]*q,TOKO[t][7])});
+  const o={items,toko:t,nama:f.nama.value,catatan:f.catatan.value,alamat:a,metode:f.metode.value,bayar:BAYAR[f.metode.value],st:0,waktu:[Date.now()],total:items.reduce((s,[i,q])=>s+P[i][2]*q,TOKO[t][7]),lunas:0,bukti:0,kurir:null,id:Date.now()};
+  S.orders.unshift(o); notif('pesanan','Pesanan baru dari '+o.nama+' · '+rp(o.total)+' ('+o.bayar+')',o.total,o.id);
   S.cart={t:null,i:{}}; save(); location.hash='status-0';
 }
 const jam=ms=>ms?new Date(ms).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'';
@@ -628,18 +664,78 @@ function halStatus(i){
   <div class="blok"><ol class="tl">${ST.map((s,n)=>`<li class="${n<=o.st?'done':''}">${s}<span class="muted" style="float:right;font-weight:400">${jam(o.waktu[n])}</span></li>`).join('')}</ol>
   ${o.st<3?'<p class="muted">Demo: proses pesanan ini di menu <a href="#jualan" style="color:var(--o);font-weight:700">Jualan</a> untuk melihat statusnya bergerak.</p>':''}</div>
   ${o.st>=3?`<div class="blok" style="text-align:center"><h3 style="justify-content:center">${o.rating?'Terima kasih atas nilaimu':'Bagaimana pesananmu?'}</h3><div class="bintang-input">${[1,2,3,4,5].map(n=>`<label class="${n<=(o.rating||0)?'on':''}" onclick="S.orders[${i}].rating=${n};save();render()">⭐</label>`).join('')}</div></div>`:''}
+  ${blokBayar(o,i)}${o.st===2&&o.kurir?`<div class="blok"><div class="row"><span>🛵 Diantar oleh <b>${esc(o.kurir)}</b></span></div></div>`:''}
   <div class="blok"><div class="row"><b>${x[8]} ${esc(x[0])}</b><a class="btn alt kecil" href="https://wa.me/?text=${encodeURIComponent('Halo, saya mau tanya pesanan saya (demo)')}" target="_blank" rel="noopener">💬 Chat</a></div><div style="margin:10px 0">${isi(o)}</div><div class="row"><span class="muted">Ongkir</span><span>${rp(x[7])}</span></div><div class="row tot" style="margin-top:6px"><b>Total</b><b>${rp(o.total)}</b></div><p class="muted" style="margin-top:6px">${esc(o.bayar)}</p></div>
   <div class="blok"><h3>📍 Diantar ke</h3><p>${esc(alamatTeks(o.alamat))}</p><a class="btn abu full kecil" target="_blank" rel="noopener" href="${A.gmaps(o.alamat)}">Lihat titik di Google Maps</a></div></main>`;
 }
-function maju(i){S.orders[i].st++;S.orders[i].waktu[S.orders[i].st]=Date.now();save();render()}
-function reset(){S={cart:{t:null,i:{}},orders:[],nama:''};save();render()}
+function blokBayar(o,i){
+  if(!o.metode||o.metode==='cod') return '';
+  const tag=o.lunas?'<span class="tag hijau">Lunas</span>':o.bukti?'<span class="tag biru">Dicek penjual</span>':'<span class="tag merah">Belum bayar</span>';
+  if(o.lunas) return `<div class="blok"><div class="row"><h3 style="margin:0">💳 Bayar ke penjual</h3>${tag}</div><p style="margin-top:8px">✅ Uang ${rp(o.total)} sudah diterima ${esc(TOKO[o.toko][0])}.</p></div>`;
+  return `<div class="blok"><div class="row"><h3 style="margin:0">💳 Bayar ke penjual</h3>${tag}</div><div class="nominal"><span style="flex:1"><small>Jumlah yang dibayar</small><b>${rp(o.total)}</b></span>${salin(o.total,'Salin jumlah')}</div>
+  ${o.metode==='qris'?`<img class="qris" src="${qrisToko()}" alt="QRIS toko"><a class="btn abu full kecil" download="QRIS-toko" href="${qrisToko()}">⬇️ Simpan gambar QRIS</a><p class="muted" style="margin-top:6px">Buka m-banking atau e-wallet, pilih Scan/QRIS, lalu unggah gambar ini.</p>`
+   :S.atur.akun.map(a=>`<div class="akun"><span class="t"><small>${esc(a.jenis)}</small><b>${esc(a.nomor)}</b>${a.atas?`<small>a.n. ${esc(a.atas)}</small>`:''}</span>${salin(a.nomor)}</div>`).join('')}
+  <p class="muted" style="margin:8px 0">🔒 Uang langsung masuk ke ${esc(TOKO[o.toko][0])}. Setelah bayar, kirim bukti agar penjual bisa mengecek.</p>
+  ${o.bukti?'<p>⏳ Bukti sudah dikirim, menunggu penjual mengecek.</p>':`<button class="btn full" onclick="kirimBukti(${i})">📤 Kirim bukti bayar (simulasi)</button><p class="muted" style="margin-top:6px">Di aplikasi asli, pembeli mengunggah foto bukti transfer.</p>`}</div>`;
+}
+function kirimBukti(i){const o=S.orders[i];o.bukti=Date.now();notif('bukti','Bukti bayar '+rp(o.total)+' dari '+o.nama+' ('+o.bayar+'). Cek rekening/QRIS-mu, lalu konfirmasi.',o.total,o.id);save();toast('Bukti terkirim ke penjual');render()}
+function maju(i,kurir){const o=S.orders[i];o.st++;o.waktu[o.st]=Date.now();
+  if(o.st===2) o.kurir=kurir||'Diantar sendiri oleh toko';
+  if(o.st===3&&o.metode==='cod'&&!o.lunas){o.lunas=Date.now();notif('cod','Uang COD '+rp(o.total)+' dari '+o.nama+' diterima saat pengantaran.',o.total,o.id)}
+  save(); jualTab=['baru','siap','antar','selesai'][o.st]; render(); if(o.st===2) toast('Pesanan diserahkan ke '+o.kurir)}
+function lunas(i){const o=S.orders[i];o.lunas=Date.now();S.notif.forEach(n=>{if(n.o===o.id&&n.jenis==='bukti')n.baca=1});notif('lunas','Uang '+rp(o.total)+' dari '+o.nama+' dikonfirmasi masuk ('+o.bayar+').',o.total,o.id);save();toast('Uang masuk dikonfirmasi');render()}
+function reset(){S={cart:{t:null,i:{}},orders:[],nama:'',notif:[],atur:JSON.parse(JSON.stringify(ATUR0))};save();render()}
+const belumBaca=()=>S.notif.filter(n=>!n.baca).length;
+let jualHal='pesanan', jualTab='';
+function infoBayar(o){ if(o.lunas) return '<span class="tag hijau">✅ Lunas</span>'; if(!o.metode||o.metode==='cod') return `<span class="tag">💵 COD · tagih ${rp(o.total)}</span>`; return o.bukti?'<span class="tag biru">💸 Bukti masuk, cek dulu</span>':'<span class="tag merah">Belum bayar</span>'}
+function waKurir(x){const g=A.gmaps(x.alamat),k=S.atur.kurir.find(k=>k.nama===x.kurir),n=k&&k.wa.replace(/\D/g,'');return 'https://wa.me/'+(n&&n[0]==='0'?'62'+n.slice(1):'')+'?text='+encodeURIComponent('Antar pesanan (demo)\n'+x.nama+'\n'+alamatTeks(x.alamat)+(x.catatan?'\nCatatan: '+x.catatan:'')+'\nTagih: '+(x.lunas?'sudah lunas, jangan ditagih':x.metode==='cod'?rp(x.total)+' (COD)':'cek dulu ke toko')+'\nRute: '+g)}
 function halJualan(){
-  const o=S.orders, k=[o.filter(x=>x.st===0).length,o.filter(x=>x.st>0&&x.st<3).length,o.filter(x=>x.st>=3).length];
-  return `<div class="kepala"><b>Tampilan penjual (demo)</b></div><main><div class="heroj"><h1>Jualan di PasarKendari</h1><ul><li>Buka toko online gratis, terima pesanan dari HP</li><li>Pembeli memilih titik di peta, kurir tinggal ikut Google Maps</li></ul></div>
-  <div class="kpi"><div><b>${k[0]}</b><small>Pesanan baru</small></div><div><b>${k[1]}</b><small>Diproses</small></div><div><b>${k[2]}</b><small>Selesai</small></div></div>
-  ${o.map((x,i)=>{const g=A.gmaps(x.alamat);return `<div class="blok"><div class="row"><b>${esc(x.nama)}</b><span class="tag ${x.st>=3?'hijau':x.st===0?'merah':''}">${ST[x.st]}</span></div><p class="muted">${esc(TOKO[x.toko][0])} · ${jam(x.waktu[0])}</p><p style="font-size:.88rem;margin:6px 0">📍 ${esc(alamatTeks(x.alamat))}</p>${x.catatan?`<p style="font-size:.88rem">📝 ${esc(x.catatan)}</p>`:''}<div style="margin:8px 0">${isi(x)}</div><div class="row"><b>${rp(x.total)}</b><span class="muted">${esc(x.bayar)}</span></div>
-  <div class="acts"><a class="btn alt kecil" target="_blank" rel="noopener" href="${g}">🗺️ Arah ke pembeli</a><a class="btn alt kecil" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Antar pesanan (demo)\n'+x.nama+'\n'+alamatTeks(x.alamat)+'\nTagih: '+rp(x.total)+'\n'+g)}">🛵 Kirim ke kurir</a>${x.st<3?`<button class="btn kecil ${x.st===2?'hijau':''}" onclick="maju(${i})">${['Terima pesanan','Antar sekarang','Tandai selesai'][x.st]}</button>`:''}</div></div>`}).join('')||kosong('🏪','Belum ada pesanan masuk. Coba pesan dulu dari Beranda.','<a class="btn" href="#">Ke Beranda</a>')}
+  const nb=belumBaca();
+  const atas=`<div class="kepala"><b>Tampilan penjual (demo)</b><a class="ikonbtn lonceng" onclick="jualHal='uang';render()">🔔${nb?`<span>${nb}</span>`:''}</a></div><main>
+  <div class="tabs">${[['pesanan','Pesanan'],['uang','Uang masuk'],['atur','Atur']].map(([k,t])=>`<a class="${jualHal===k?'on':''}" onclick="jualHal='${k}';render()">${t}${k==='uang'&&nb?` <span class="nbi">${nb}</span>`:''}</a>`).join('')}</div>`;
+  if(jualHal==='uang') return atas+halUang()+'</main>';
+  if(jualHal==='atur') return atas+halAtur()+'</main>';
+  const o=S.orders, grup={baru:o.filter(x=>x.st===0),siap:o.filter(x=>x.st===1),antar:o.filter(x=>x.st===2),selesai:o.filter(x=>x.st>=3)};
+  if(!grup[jualTab]) jualTab=grup.baru.length?'baru':grup.siap.length?'siap':grup.antar.length?'antar':'baru';
+  const kosongT={baru:'Belum ada pesanan baru. Coba pesan dulu dari Beranda.',siap:'Tidak ada pesanan yang sedang disiapkan.',antar:'Tidak ada pesanan di jalan.',selesai:'Belum ada pesanan selesai.'};
+  return atas+(o.length?'':`<div class="heroj"><h1>Jualan di PasarKendari</h1><ul><li>Uang pembeli langsung masuk ke rekening atau QRIS penjual</li><li>Alur pesanan: Baru → Disiapkan → Dikurirkan → Selesai</li><li>Pemberitahuan setiap ada pesanan dan uang masuk</li></ul></div>`)+
+  `<div class="alur">${[['baru','🧾','Baru'],['siap','👩‍🍳','Disiapkan'],['antar','🛵','Dikurirkan'],['selesai','✅','Selesai']].map(([k,i,t])=>`<a class="${jualTab===k?'on':''}" onclick="jualTab='${k}';render()"><i>${i}</i>${t}${grup[k].length&&k!=='selesai'?`<span>${grup[k].length}</span>`:''}</a>`).join('')}</div>
+  ${grup[jualTab].map(x=>{const i=S.orders.indexOf(x),g=A.gmaps(x.alamat);return `<div class="blok"><div class="row"><b>${esc(x.nama)}</b>${infoBayar(x)}</div><p class="muted">${esc(TOKO[x.toko][0])} · ${jam(x.waktu[0])}</p><p style="font-size:.88rem;margin:6px 0">📍 ${esc(alamatTeks(x.alamat))}</p>${x.catatan?`<p style="font-size:.88rem">📝 ${esc(x.catatan)}</p>`:''}<div style="margin:8px 0">${isi(x)}</div><div class="row"><b>Total ${rp(x.total)}</b><span class="muted">${esc(x.bayar)}</span></div>
+  ${x.st===1?`<p class="tag" style="margin-top:8px">⏱️ Disiapkan sejak ${jam(x.waktu[1])} · target ${S.atur.siap} menit</p>`:''}
+  ${x.st===2?`<p style="margin-top:8px;font-size:.9rem">🛵 Kurir: <b>${esc(x.kurir)}</b></p><a class="btn hijau full kecil" target="_blank" rel="noopener" href="${waKurir(x)}">📲 Kirim detail pesanan ke WhatsApp kurir</a>`:''}
+  <div class="acts"><a class="btn alt kecil" target="_blank" rel="noopener" href="${g}">🗺️ Rute</a>${x.metode!=='cod'&&!x.lunas?`<button class="btn alt kecil" onclick="lunas(${i})">Uang sudah masuk</button>`:''}${x.st===0?`<button class="btn kecil" onclick="maju(${i})">👩‍🍳 Terima & siapkan</button>`:''}${x.st===2?`<button class="btn hijau kecil" onclick="maju(${i})">✅ Sudah diterima pembeli</button>`:''}</div>
+  ${x.st===1?`<div class="serah"><label class="muted">Pesanan siap? Serahkan ke:<select id="kr${i}">${S.atur.kurir.map(k=>`<option>${esc(k.nama)}</option>`).join('')}<option value="">🏪 Antar sendiri</option></select></label><button class="btn full" onclick="maju(${i},document.getElementById('kr${i}').value)">🛵 Serahkan ke kurir</button></div>`:''}</div>`}).join('')||kosong({baru:'🧾',siap:'👩‍🍳',antar:'🛵',selesai:'✅'}[jualTab],kosongT[jualTab],jualTab==='baru'&&!o.length?'<a class="btn" href="#">Ke Beranda</a>':'')}
   <button class="btn abu full" onclick="reset()">Ulangi demo</button></main>`;
+}
+function halUang(){
+  const hari=new Date();hari.setHours(0,0,0,0);const mg=hari-6*864e5;
+  const sum=f=>S.orders.filter(f).reduce((a,o)=>a+o.total,0);
+  const perlu=S.orders.filter(o=>o.bukti&&!o.lunas);
+  const ik={pesanan:'🧾',bukti:'💸',lunas:'✅',cod:'💵'};
+  const h=`<div class="kpi"><div><b>${rp(sum(o=>o.lunas>=hari))}</b><small>Masuk hari ini</small></div><div><b>${rp(sum(o=>o.lunas>=mg))}</b><small>7 hari terakhir</small></div><div><b>${rp(sum(o=>o.bukti&&!o.lunas))}</b><small>Perlu dicek</small></div></div>
+  ${perlu.map(o=>{const i=S.orders.indexOf(o);return `<div class="blok cek-uang"><div class="row"><b>💸 ${rp(o.total)}</b><span class="tag biru">Perlu dicek</span></div><p class="muted">Dari ${esc(o.nama)} · ${esc(o.bayar)} · ${jam(o.bukti)}</p><p style="font-size:.85rem;margin:6px 0">Buka aplikasi bank/e-wallet/QRIS-mu dan pastikan uang ${rp(o.total)} sudah masuk.</p><div class="acts"><button class="btn hijau kecil" onclick="lunas(${i})">✅ Uang sudah masuk</button></div></div>`}).join('')}
+  <h3 style="margin-top:14px">Pemberitahuan</h3>${S.notif.map(n=>`<div class="notif${n.baca?'':' baru'}"><span class="al-i">${ik[n.jenis]||'🔔'}</span><span class="t">${esc(n.teks)}<small>${jam(n.waktu)}</small></span>${n.jumlah&&(n.jenis==='lunas'||n.jenis==='cod')?`<b class="plus">+${rp(n.jumlah)}</b>`:''}</div>`).join('')||kosong('🔔','Belum ada pemberitahuan.')}`;
+  S.notif.forEach(n=>{if(n.jenis!=='bukti')n.baca=1}); save();
+  return h;
+}
+function halAtur(){
+  const ak=[...S.atur.akun]; while(ak.length<3) ak.push({jenis:'',nomor:'',atas:''}); const kr=[...S.atur.kurir]; while(kr.length<3) kr.push({nama:'',wa:''});
+  const J=['BRI','BNI','Mandiri','BCA','BSI','Bank Sultra','Bank lain','DANA','OVO','GoPay','ShopeePay'];
+  return `<form class="form" onsubmit="simpanAtur(event)"><div class="blok"><h3>💳 Pembayaran ke tokomu</h3><p class="muted" style="margin:-4px 0 10px">Uang pembeli langsung masuk ke rekening, e-wallet, atau QRIS di bawah. Di demo, pengaturan ini dipakai semua toko contoh.</p>
+  ${ak.map(a=>`<div class="akun-isi"><select name="aj"><option value="">Bank / e-wallet</option>${J.map(j=>`<option ${j===a.jenis?'selected':''}>${j}</option>`).join('')}</select><input name="an" placeholder="Nomor rekening / HP" value="${esc(a.nomor)}"><input name="aa" placeholder="Atas nama" value="${esc(a.atas)}"></div>`).join('')}
+  <label>Gambar QRIS toko<input type="file" name="qris" accept="image/*"></label><img class="qris" style="max-width:140px" src="${qrisToko()}" alt=""></div>
+  <div class="blok"><h3>🛵 Pengantaran</h3><label>Lama menyiapkan pesanan <small>(menit)</small><input name="siap" inputmode="numeric" value="${S.atur.siap}"></label><b style="font-size:.84rem">Kurir langganan</b><p class="muted" style="margin-bottom:8px">Saat pesanan siap, pilih kurir lalu detail pesanan terkirim ke WhatsApp-nya.</p>
+  ${kr.map(k=>`<div class="akun-isi"><input name="kn" placeholder="Nama kurir" value="${esc(k.nama)}"><input name="kw" type="tel" placeholder="No. WhatsApp 08…" value="${esc(k.wa)}"></div>`).join('')}</div>
+  <button class="btn full">Simpan pengaturan</button></form>`;
+}
+function simpanAtur(ev){ev.preventDefault();const f=ev.target,v=n=>[...f.querySelectorAll(`[name=${n}]`)].map(x=>x.value.trim());
+  const aj=v('aj'),an=v('an'),aa=v('aa'),kn=v('kn'),kw=v('kw');
+  S.atur.akun=aj.map((j,i)=>({jenis:j,nomor:an[i],atas:aa[i]})).filter(a=>a.jenis&&a.nomor);
+  S.atur.kurir=kn.map((n,i)=>({nama:n,wa:kw[i]})).filter(k=>k.nama);
+  S.atur.siap=Math.max(5,+f.siap.value||15);
+  const file=f.qris.files[0];
+  const selesai=()=>{save();toast('Pengaturan disimpan');render()};
+  if(file){const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,500/Math.max(img.width,img.height));c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);S.atur.qris=c.toDataURL('image/jpeg',.85);selesai()};img.src=r.result};r.readAsDataURL(file)} else selesai();
 }
 function render(){
   const h=location.hash.slice(1); let x;
